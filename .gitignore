@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.patch-backups/
+node_modules/
+*.zip
+dist/
+_to_delete/
+dev-reference/
+Claude outputs/

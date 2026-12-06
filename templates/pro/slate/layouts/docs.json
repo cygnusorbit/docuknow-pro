@@ -1,0 +1,43 @@
+{
+	"id": "page",
+	"type": "page",
+	"children": [
+		{
+			"id": "hdr",
+			"type": "region",
+			"region": "header",
+			"children": [
+				{ "id": "hdr-search", "type": "component", "component": "docs.search" }
+			]
+		},
+		{
+			"id": "main",
+			"type": "region",
+			"region": "main",
+			"children": [
+				{
+					"id": "row-1",
+					"type": "row",
+					"children": [
+						{
+							"id": "col-side",
+							"type": "column",
+							"span": { "desktop": 4, "tablet": 12, "mobile": 12 },
+							"children": [
+								{ "id": "cats", "type": "component", "component": "docs.categories" }
+							]
+						},
+						{
+							"id": "col-main",
+							"type": "column",
+							"span": { "desktop": 8, "tablet": 12, "mobile": 12 },
+							"children": [
+								{ "id": "recent", "type": "component", "component": "docs.list", "props": { "limit": 10 } }
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

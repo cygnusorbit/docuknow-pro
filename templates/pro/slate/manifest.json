@@ -1,0 +1,14 @@
+{
+	"id": "slate",
+	"name": "Slate",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "pro",
+	"modules": [
+		"docs",
+		"kb",
+		"changelog",
+		"pricing"
+	],
+	"description": "Emerald brand colors with the sidebar docs layout."
+}

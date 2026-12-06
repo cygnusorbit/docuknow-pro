@@ -1,0 +1,129 @@
+<?php
+/**
+ * Add-ons card for the Pro tools screen in DocuKnow Settings.
+ *
+ * @package DocuKnowPro
+ */
+
+namespace DocuKnowPro;
+
+defined( 'ABSPATH' ) || exit;
+
+final class AddonsScreen {
+
+	/**
+	 * Print the card.
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Add-ons', 'docuknow-pro' ) . '</h2>';
+		$flash = Addons::take_flash();
+		if ( $flash ) {
+			echo '<div class="notice notice-' . esc_attr( 'success' === $flash[0] ? 'success' : 'error' ) . ' inline"><p>' . esc_html( $flash[1] ) . '</p></div>';
+		}
+		if ( ! Keylion::is_valid() ) {
+			echo '<p class="description">' . esc_html__( 'Activate your license to install the add-ons that come with it.', 'docuknow-pro' ) . '</p></div>';
+			return;
+		}
+		$list = Addons::fetch();
+		if ( is_wp_error( $list ) ) {
+			echo '<div class="notice notice-error inline"><p>' . esc_html( $list->get_error_message() ) . '</p></div>';
+			self::refresh_button();
+			echo '</div>';
+			return;
+		}
+		if ( ! $list ) {
+			echo '<p class="description">' . esc_html__( 'No add-ons are available for your license yet.', 'docuknow-pro' ) . '</p>';
+			self::refresh_button();
+			echo '</div>';
+			return;
+		}
+		$installed = Addons::installed();
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Add-on', 'docuknow-pro' ) . '</th><th>' . esc_html__( 'Available', 'docuknow-pro' ) . '</th><th>' . esc_html__( 'On this site', 'docuknow-pro' ) . '</th><th></th></tr></thead><tbody>';
+		foreach ( $list as $addon ) {
+			$state = Addons::state( $addon, $installed );
+			$have  = isset( $installed[ $addon['slug'] ] ) ? $installed[ $addon['slug'] ]['version'] : '';
+			echo '<tr><td>' . esc_html( '' !== $addon['name'] ? $addon['name'] : $addon['slug'] ) . '</td><td>' . esc_html( $addon['version'] ) . '</td><td>' . esc_html( self::label( $state, $have ) ) . '</td><td>';
+			if ( 'active' !== $state ) {
+				self::action_button( 'activate' === self::verb( $state ) ? 'activate' : 'install', self::button_text( $state ), $addon );
+			}
+			echo '</td></tr>';
+		}
+		echo '</tbody></table>';
+		self::refresh_button();
+		echo '</div>';
+	}
+
+	/**
+	 * Which handler a state needs.
+	 *
+	 * @param string $state From Addons::state().
+	 */
+	private static function verb( string $state ): string {
+		return 'inactive' === $state ? 'activate' : 'install';
+	}
+
+	/**
+	 * Column text.
+	 *
+	 * @param string $state Add-on state.
+	 * @param string $have  Installed version.
+	 */
+	private static function label( string $state, string $have ): string {
+		switch ( $state ) {
+			case 'missing':
+				return __( 'Not installed', 'docuknow-pro' );
+			case 'update':
+				/* translators: %s: installed version. */
+				return sprintf( __( 'Version %s, update available', 'docuknow-pro' ), $have );
+			case 'inactive':
+				/* translators: %s: installed version. */
+				return sprintf( __( 'Version %s, not active', 'docuknow-pro' ), $have );
+			default:
+				/* translators: %s: installed version. */
+				return sprintf( __( 'Version %s, active', 'docuknow-pro' ), $have );
+		}
+	}
+
+	/**
+	 * Button text.
+	 *
+	 * @param string $state Add-on state.
+	 */
+	private static function button_text( string $state ): string {
+		if ( 'update' === $state ) {
+			return __( 'Update', 'docuknow-pro' );
+		}
+		return 'inactive' === $state ? __( 'Activate', 'docuknow-pro' ) : __( 'Install and activate', 'docuknow-pro' );
+	}
+
+	/**
+	 * One small form per add-on.
+	 *
+	 * @param string                                                   $do    install or activate.
+	 * @param string                                                   $text  Button text.
+	 * @param array{product_id:int,name:string,slug:string,version:string} $addon The add-on.
+	 */
+	private static function action_button( string $do, string $text, array $addon ): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( Addons::ACTION ) . '" />';
+		echo '<input type="hidden" name="do" value="' . esc_attr( $do ) . '" />';
+		echo '<input type="hidden" name="product_id" value="' . esc_attr( (string) $addon['product_id'] ) . '" />';
+		echo '<input type="hidden" name="slug" value="' . esc_attr( $addon['slug'] ) . '" />';
+		wp_nonce_field( Addons::ACTION );
+		echo '<button type="submit" class="button button-primary">' . esc_html( $text ) . '</button></form>';
+	}
+
+	/**
+	 * "Check again" button.
+	 */
+	private static function refresh_button(): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( Addons::ACTION ) . '" />';
+		echo '<input type="hidden" name="do" value="refresh" />';
+		wp_nonce_field( Addons::ACTION );
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Check again', 'docuknow-pro' ) . '</button></p></form>';
+	}
+}

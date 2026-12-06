@@ -1,0 +1,9 @@
+{
+	"id": "ocean",
+	"name": "Ocean",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "pro",
+	"modules": ["docs", "kb", "changelog", "pricing"],
+	"description": "Blue brand colors with a sidebar docs layout."
+}
