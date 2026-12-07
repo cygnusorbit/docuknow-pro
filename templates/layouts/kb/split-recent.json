@@ -1,0 +1,60 @@
+{
+	"name": "Split with recent",
+	"description": "Recent docs on the left, knowledge bases on the right.",
+	"order": 3,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "r",
+						"type": "row",
+						"children": [
+							{
+								"id": "r-c0",
+								"type": "column",
+								"span": 4,
+								"children": [
+									{
+										"id": "recent",
+										"type": "component",
+										"component": "docs.list"
+									}
+								]
+							},
+							{
+								"id": "r-c1",
+								"type": "column",
+								"span": 8,
+								"children": [
+									{
+										"id": "kbs",
+										"type": "component",
+										"component": "kb.grid"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

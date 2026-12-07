@@ -1,0 +1,23 @@
+{
+	"name": "Bold headers",
+	"description": "Each plan has a colored name band on top.",
+	"order": 4,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "pricing.plans"
+					}
+				]
+			}
+		]
+	}
+}

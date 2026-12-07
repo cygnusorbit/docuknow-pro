@@ -1,0 +1,180 @@
+<?php
+/**
+ * DocuKnow > AI Pro screen: chatbot extras, conversations, missing topics, related docs.
+ *
+ * @package DocuKnowAIPro
+ */
+
+namespace DocuKnowAIPro;
+
+use DocuKnow\Core\Admin\Ui;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Screen {
+
+	public const SLUG = 'docuknow-ai-pro';
+
+	/**
+	 * Hook registration (admin only).
+	 */
+	public static function init(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		add_action( 'admin_menu', array( self::class, 'menu' ), 42 );
+		add_action( 'admin_post_docuknow_aipro_save', array( self::class, 'save' ) );
+		add_action( 'admin_post_docuknow_aipro_reset', array( self::class, 'reset' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+	}
+
+	/**
+	 * Menu entry.
+	 */
+	public static function menu(): void {
+		add_submenu_page( 'docuknow', __( 'AI Pro', 'docuknow-ai-pro' ), __( 'AI Pro', 'docuknow-ai-pro' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Script for the screen.
+	 *
+	 * @param string $hook Admin page.
+	 */
+	public static function assets( $hook ): void {
+		if ( 'docuknow_page_' . self::SLUG !== $hook ) {
+			return;
+		}
+		wp_enqueue_script( 'docuknow-aipro-screen', DOCUKNOW_AIPRO_URL . 'assets/js/screen.js', array(), DOCUKNOW_AIPRO_VERSION, true );
+		wp_localize_script(
+			'docuknow-aipro-screen',
+			'dkAiPro',
+			array(
+				'ajax'      => admin_url( 'admin-ajax.php' ),
+				'intel'     => wp_create_nonce( Intel::NONCE ),
+				'related'   => wp_create_nonce( Related::NONCE ),
+				'working'   => __( 'Working...', 'docuknow-ai-pro' ),
+				'draft'     => __( 'Create draft', 'docuknow-ai-pro' ),
+				'open'      => __( 'Open the draft', 'docuknow-ai-pro' ),
+				'allDone'   => __( 'Every published doc already has related docs.', 'docuknow-ai-pro' ),
+				'progress'  => __( 'Done: %d of %d', 'docuknow-ai-pro' ),
+			)
+		);
+	}
+
+	/**
+	 * Save the form.
+	 */
+	public static function save(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow-ai-pro' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_aipro_save' );
+		Settings::save( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is sanitized in Settings::save().
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'dkaip_m' => 'saved' ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Delete every stored conversation and lead.
+	 */
+	public static function reset(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow-ai-pro' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_aipro_reset' );
+		Store::reset();
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'dkaip_m' => 'reset' ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * A simple table.
+	 *
+	 * @param string[] $head Column titles.
+	 * @param string[] $rows Row HTML (cells already escaped).
+	 * @param string   $none Text when empty.
+	 */
+	private static function table( array $head, array $rows, string $none ): void {
+		if ( ! $rows ) {
+			echo '<p class="description">' . esc_html( $none ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped"><thead><tr>';
+		foreach ( $head as $h ) {
+			echo '<th>' . esc_html( $h ) . '</th>';
+		}
+		echo '</tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			echo '<tr>' . $row . '</tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cells are escaped where built.
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Draw the screen.
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow-ai-pro' ) );
+		}
+		$s   = Settings::get();
+		$msg = isset( $_GET['dkaip_m'] ) ? sanitize_key( wp_unslash( $_GET['dkaip_m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		Ui::open( __( 'DocuKnow AI Pro', 'docuknow-ai-pro' ) );
+		if ( ! Addon::licensed() ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use AI Pro.', 'docuknow-ai-pro' ) . '</p></div>';
+		}
+		if ( 'saved' === $msg ) {
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Saved.', 'docuknow-ai-pro' ) . '</p></div>';
+		} elseif ( 'reset' === $msg ) {
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Stored conversations and leads deleted.', 'docuknow-ai-pro' ) . '</p></div>';
+		}
+		$st = Store::stats( 30 );
+		echo '<div class="dkx-grid">';
+		echo Ui::stat( __( 'Questions, last 30 days', 'docuknow-ai-pro' ), $st['asked'], 'bolt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::stat().
+		echo Ui::stat( __( 'Answered from the docs', 'docuknow-ai-pro' ), $st['answered'], 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::stat( __( 'Not answered', 'docuknow-ai-pro' ), $st['unanswered'], 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::stat( __( 'Emails left', 'docuknow-ai-pro' ), $st['leads'], 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</div>';
+
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Settings', 'docuknow-ai-pro' ) . '</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_save" />';
+		wp_nonce_field( 'docuknow_aipro_save' );
+		echo Ui::switch_row( 'save_chats', (bool) $s['save_chats'], __( 'Save chatbot questions', 'docuknow-ai-pro' ), __( 'Keeps the question text and an anonymous conversation id, never an IP address or a name. Needed for history, analytics and the missing topic finder. Mention it in your privacy policy.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'lead_on', (bool) $s['lead_on'], __( 'Lead capture', 'docuknow-ai-pro' ), __( 'When the docs cannot answer, the chatbot offers an email form. The email and the question are stored here.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'related_on', (bool) $s['related_on'], __( 'Show related docs under each doc', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'trans_on', (bool) $s['trans_on'], __( 'Translation tools and language links', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<table class="form-table" role="presentation">';
+		echo '<tr><th scope="row"><label for="dkaip-ret">' . esc_html__( 'Keep stored questions for (days)', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-ret" type="number" min="1" max="730" name="retention" value="' . esc_attr( (string) $s['retention'] ) . '" /></td></tr>';
+		echo '<tr><th scope="row"><label for="dkaip-sup">' . esc_html__( 'Support link', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-sup" class="regular-text code" type="text" name="support_url" value="' . esc_attr( $s['support_url'] ) . '" placeholder="https://example.com/support" /><p class="description">' . esc_html__( 'Shown when the docs cannot answer. A mailto: link works too.', 'docuknow-ai-pro' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="dkaip-not">' . esc_html__( 'Email me new leads at', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-not" class="regular-text" type="email" name="notify" value="' . esc_attr( $s['notify'] ) . '" /></td></tr>';
+		echo '</table><p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Questions the docs could not answer', 'docuknow-ai-pro' ) . '</h2>';
+		$rows = array();
+		foreach ( Store::unanswered( 15 ) as $r ) {
+			$rows[] = '<td>' . esc_html( $r['question'] ) . '</td><td>' . esc_html( (string) $r['n'] ) . '</td>';
+		}
+		self::table( array( __( 'Question', 'docuknow-ai-pro' ), __( 'Times asked', 'docuknow-ai-pro' ) ), $rows, __( 'Nothing yet. Turn on "Save chatbot questions" to collect them.', 'docuknow-ai-pro' ) );
+		echo '</div>';
+
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Missing topics', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'Groups unanswered questions and searches with no result into topics that need a doc. "Create draft" makes a draft with an outline. Nothing is published.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn" data-dkaip-topics>' . esc_html__( 'Find missing topics', 'docuknow-ai-pro' ) . '</button></p><div data-dkaip-topic-out></div></div>';
+
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Related docs', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'The AI picks up to 3 related docs for each published doc that has none yet. Titles and short excerpts of your public docs are sent to your AI provider. Internal and private docs are left out.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn" data-dkaip-rel>' . esc_html__( 'Build related docs', 'docuknow-ai-pro' ) . '</button> <span data-dkaip-rel-out role="status"></span></p></div>';
+
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Recent questions', 'docuknow-ai-pro' ) . '</h2>';
+		$rows = array();
+		foreach ( Store::recent( 'q', 20 ) as $r ) {
+			$rows[] = '<td>' . esc_html( wp_date( 'Y-m-d H:i', strtotime( $r['created'] . ' UTC' ) ) ) . '</td><td>' . esc_html( (string) $r['question'] ) . '</td><td>' . esc_html( (int) $r['answered'] ? __( 'Answered', 'docuknow-ai-pro' ) : __( 'Not answered', 'docuknow-ai-pro' ) ) . '</td>';
+		}
+		self::table( array( __( 'When', 'docuknow-ai-pro' ), __( 'Question', 'docuknow-ai-pro' ), __( 'Result', 'docuknow-ai-pro' ) ), $rows, __( 'Nothing stored yet.', 'docuknow-ai-pro' ) );
+		echo '<h3>' . esc_html__( 'Emails left by visitors', 'docuknow-ai-pro' ) . '</h3>';
+		$rows = array();
+		foreach ( Store::recent( 'lead', 20 ) as $r ) {
+			$rows[] = '<td>' . esc_html( wp_date( 'Y-m-d H:i', strtotime( $r['created'] . ' UTC' ) ) ) . '</td><td>' . esc_html( (string) $r['email'] ) . '</td><td>' . esc_html( (string) $r['question'] ) . '</td>';
+		}
+		self::table( array( __( 'When', 'docuknow-ai-pro' ), __( 'Email', 'docuknow-ai-pro' ), __( 'Question', 'docuknow-ai-pro' ) ), $rows, __( 'No emails yet.', 'docuknow-ai-pro' ) );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_reset" />';
+		wp_nonce_field( 'docuknow_aipro_reset' );
+		echo '<p><button type="submit" class="dk-btn">' . esc_html__( 'Delete all stored questions and emails', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+		Ui::close();
+	}
+}

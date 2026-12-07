@@ -1,0 +1,47 @@
+{
+	"name": "Hero and cards",
+	"description": "A bold search banner with three cards per row and recent docs below.",
+	"order": 1,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "cats",
+						"type": "component",
+						"component": "docs.categories"
+					}
+				]
+			},
+			{
+				"id": "ftr",
+				"type": "region",
+				"region": "footer",
+				"children": [
+					{
+						"id": "recent",
+						"type": "component",
+						"component": "docs.list"
+					}
+				]
+			}
+		]
+	}
+}

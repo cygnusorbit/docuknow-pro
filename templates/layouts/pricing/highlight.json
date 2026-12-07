@@ -1,0 +1,23 @@
+{
+	"name": "Highlight plan",
+	"description": "The featured plan stands out with a bold fill and lift.",
+	"order": 1,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "pricing.plans"
+					}
+				]
+			}
+		]
+	}
+}

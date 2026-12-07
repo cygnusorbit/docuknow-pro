@@ -1,0 +1,35 @@
+{
+	"name": "Row list",
+	"description": "Knowledge bases as full width rows.",
+	"order": 2,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "kbs",
+						"type": "component",
+						"component": "kb.grid"
+					}
+				]
+			}
+		]
+	}
+}

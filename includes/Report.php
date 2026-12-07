@@ -119,6 +119,6 @@ final class Report {
 		}
 		/* translators: %s: site name. */
 		$subject = sprintf( __( 'Documentations report for %s', 'docuknow-pro' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
-		wp_mail( $to, $subject, self::body( self::collect() ) );
+		wp_mail( $to, $subject, self::body( self::collect() ) . Analytics::summary_text() );
 	}
 }

@@ -1,0 +1,4 @@
+.dkailay-swatches{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.dkailay-swatch{width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}
+.dkailay-outline{margin:0;padding:0;list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.dkailay-outline li{padding:2px 0}

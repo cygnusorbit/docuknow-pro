@@ -1,0 +1,35 @@
+{
+	"name": "Compact list",
+	"description": "A narrow single column list of categories.",
+	"order": 2,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "cats",
+						"type": "component",
+						"component": "docs.categories"
+					}
+				]
+			}
+		]
+	}
+}

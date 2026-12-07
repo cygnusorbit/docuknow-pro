@@ -20,6 +20,7 @@ final class Pro {
 		add_action( 'admin_notices', array( self::class, 'missing_core_notice' ) );
 		add_action( 'docuknow_register_modules', array( self::class, 'register_module' ) );
 		add_action( 'docuknow_register_packs', array( self::class, 'register_packs' ) );
+		add_action( 'docuknow_register_templates', array( self::class, 'register_templates' ) );
 		add_filter( 'docuknow_is_pro', array( self::class, 'is_pro' ) );
 	}
 
@@ -56,6 +57,12 @@ final class Pro {
 		Settings::init();
 		Internal::init();
 		Report::init();
+		UserPacks::init();
+		Analytics::init();
+		AnalyticsScreen::init();
+		Access::init();
+		LinkHealth::init();
+		Insights::init();
 		Tools::init();
 		Addons::init();
 		do_action( 'docuknow_pro_loaded' );
@@ -66,6 +73,14 @@ final class Pro {
 	 */
 	public static function register_packs(): void {
 		\DocuKnow\Core\Packs::register_tree( DOCUKNOW_PRO_DIR . 'templates/pro', 'pro' );
+		UserPacks::register();
+	}
+
+	/**
+	 * Four extra ready-made layouts per module for the Templates page.
+	 */
+	public static function register_templates(): void {
+		\DocuKnow\Core\Layout\Library::register_tree( DOCUKNOW_PRO_DIR . 'templates/layouts', plugins_url( 'templates/layouts', DOCUKNOW_PRO_DIR . 'docuknow-pro.php' ), 'pro' );
 	}
 
 	/**

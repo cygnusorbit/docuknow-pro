@@ -1,0 +1,23 @@
+{
+	"name": "Sticky version",
+	"description": "The version label stays in view while you read the notes.",
+	"order": 3,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "changelog.list"
+					}
+				]
+			}
+		]
+	}
+}

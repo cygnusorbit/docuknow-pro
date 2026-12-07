@@ -1,0 +1,23 @@
+{
+	"name": "Minimal columns",
+	"description": "Open columns separated by thin lines.",
+	"order": 3,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "pricing.plans"
+					}
+				]
+			}
+		]
+	}
+}

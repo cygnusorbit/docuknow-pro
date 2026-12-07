@@ -1,0 +1,60 @@
+{
+	"name": "Sidebar index",
+	"description": "Recent docs stay in a side column next to a two column category grid.",
+	"order": 3,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "r",
+						"type": "row",
+						"children": [
+							{
+								"id": "r-c0",
+								"type": "column",
+								"span": 3,
+								"children": [
+									{
+										"id": "recent",
+										"type": "component",
+										"component": "docs.list"
+									}
+								]
+							},
+							{
+								"id": "r-c1",
+								"type": "column",
+								"span": 9,
+								"children": [
+									{
+										"id": "cats",
+										"type": "component",
+										"component": "docs.categories"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

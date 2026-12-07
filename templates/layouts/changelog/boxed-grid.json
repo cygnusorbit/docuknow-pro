@@ -1,0 +1,23 @@
+{
+	"name": "Boxed grid",
+	"description": "Two columns of boxed releases with an accent edge.",
+	"order": 4,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "changelog.list"
+					}
+				]
+			}
+		]
+	}
+}

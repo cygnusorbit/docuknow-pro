@@ -1,0 +1,35 @@
+{
+	"name": "Index columns",
+	"description": "Plain text index in newspaper columns.",
+	"order": 4,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "cats",
+						"type": "component",
+						"component": "docs.categories"
+					}
+				]
+			}
+		]
+	}
+}

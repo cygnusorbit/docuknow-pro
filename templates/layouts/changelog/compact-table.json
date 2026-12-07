@@ -1,0 +1,23 @@
+{
+	"name": "Compact table",
+	"description": "Version on the left, notes on the right, in one bordered table.",
+	"order": 1,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "changelog.list"
+					}
+				]
+			}
+		]
+	}
+}

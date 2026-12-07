@@ -1,0 +1,35 @@
+{
+	"name": "Hero and big tiles",
+	"description": "A bold search banner with two large knowledge base tiles per row.",
+	"order": 1,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "hdr",
+				"type": "region",
+				"region": "header",
+				"children": [
+					{
+						"id": "hdr-search",
+						"type": "component",
+						"component": "docs.search"
+					}
+				]
+			},
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "kbs",
+						"type": "component",
+						"component": "kb.grid"
+					}
+				]
+			}
+		]
+	}
+}

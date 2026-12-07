@@ -1,0 +1,333 @@
+/*
+ * DocuKnow Pro templates. Every rule hangs on the wrapper class dk-tpl--<module>-<template>.
+ * Colors and sizes come from the --dk-* tokens, so the Theme settings still apply.
+ */
+
+/* Shared: bold search banner */
+.dk-tpl--docs-hero-cards .dk-hero,
+.dk-tpl--kb-hero-tiles .dk-hero {
+	padding: 56px 24px;
+	text-align: center;
+	background: var(--dk-color-primary);
+	color: var(--dk-color-primary-foreground);
+	border-radius: var(--dk-radius-lg);
+}
+
+.dk-tpl--docs-hero-cards .dk-hero__title,
+.dk-tpl--docs-hero-cards .dk-hero__sub,
+.dk-tpl--kb-hero-tiles .dk-hero__title,
+.dk-tpl--kb-hero-tiles .dk-hero__sub {
+	color: inherit;
+}
+
+/* Docs: hero and cards */
+.dk-tpl--docs-hero-cards .dk-catgrid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Docs: compact list */
+.dk-tpl--docs-compact-list .dk-hero {
+	padding: 0;
+	text-align: left;
+}
+
+.dk-tpl--docs-compact-list .dk-catgrid {
+	grid-template-columns: 1fr;
+	max-width: 860px;
+	gap: 12px;
+}
+
+.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat.dk-card {
+	box-shadow: none;
+	transform: none;
+}
+
+/* Docs: sidebar index */
+.dk-tpl--docs-sidebar-index .dk-comp--docs-list {
+	position: sticky;
+	top: 32px;
+	margin-top: 28px;
+}
+
+.dk-tpl--docs-sidebar-index .dk-catgrid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Docs: index columns */
+.dk-tpl--docs-index-columns .dk-catgrid {
+	display: block;
+	column-count: 3;
+	column-gap: 40px;
+}
+
+.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat.dk-card {
+	break-inside: avoid;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	transform: none;
+	margin: 0 0 24px;
+}
+
+.dk-tpl--docs-index-columns .dk-cat .dk-card__body {
+	padding: 0;
+}
+
+.dk-tpl--docs-index-columns .dk-cat__title {
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: var(--dk-fs-sm);
+}
+
+/* Knowledge base: hero and big tiles */
+.dk-tpl--kb-hero-tiles .dk-kbgrid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-top: 28px;
+}
+
+.dk-tpl--kb-hero-tiles .dk-kbcard .dk-card__body {
+	padding: 28px;
+}
+
+.dk-tpl--kb-hero-tiles .dk-kbcard .dk-cat__icon {
+	width: 56px;
+	height: 56px;
+}
+
+/* Knowledge base: row list */
+.dk-tpl--kb-row-list .dk-kbgrid {
+	grid-template-columns: 1fr;
+	gap: 0;
+	margin-top: 20px;
+}
+
+.dk-tpl--kb-row-list .dk-kbcard.dk-card {
+	border-width: 0 0 1px;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+/* Knowledge base: split with recent */
+.dk-tpl--kb-split-recent .dk-comp--docs-list .dk-card {
+	background: var(--dk-color-muted);
+}
+
+.dk-tpl--kb-split-recent .dk-comp--docs-list,
+.dk-tpl--kb-split-recent .dk-kbgrid {
+	margin-top: 28px;
+}
+
+.dk-tpl--kb-split-recent .dk-kbgrid {
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* Knowledge base: compact tiles */
+.dk-tpl--kb-compact-tiles .dk-kbgrid {
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	margin-top: 24px;
+}
+
+.dk-tpl--kb-compact-tiles .dk-kbcard .dk-cat__head {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+/* Changelog: compact table */
+.dk-tpl--changelog-compact-table .dk-timeline {
+	gap: 0;
+	max-width: none;
+	border: 1px solid var(--dk-color-border);
+	border-radius: var(--dk-radius);
+	overflow: hidden;
+}
+
+.dk-tpl--changelog-compact-table .dk-release.dk-card {
+	border: 0;
+	border-bottom: 1px solid var(--dk-color-border);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.dk-tpl--changelog-compact-table .dk-release:last-child {
+	border-bottom: 0;
+}
+
+.dk-tpl--changelog-compact-table .dk-release .dk-card__body,
+.dk-tpl--changelog-split-version .dk-release .dk-card__body {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	column-gap: 24px;
+	align-items: start;
+}
+
+.dk-tpl--changelog-compact-table .dk-release .dk-cat__head,
+.dk-tpl--changelog-split-version .dk-release .dk-cat__head {
+	grid-column: 1;
+	grid-row: 1 / span 6;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.dk-tpl--changelog-compact-table .dk-release .dk-card__body > *:not(.dk-cat__head),
+.dk-tpl--changelog-split-version .dk-release .dk-card__body > *:not(.dk-cat__head) {
+	grid-column: 2;
+}
+
+/* Changelog: minimal feed */
+.dk-tpl--changelog-minimal-feed .dk-timeline {
+	max-width: 720px;
+	gap: 40px;
+}
+
+.dk-tpl--changelog-minimal-feed .dk-release.dk-card {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.dk-tpl--changelog-minimal-feed .dk-release .dk-card__body {
+	padding: 0;
+}
+
+.dk-tpl--changelog-minimal-feed .dk-release .dk-cat__title {
+	font-size: var(--dk-fs-2xl);
+}
+
+/* Changelog: sticky version */
+.dk-tpl--changelog-split-version .dk-timeline {
+	max-width: none;
+	gap: 8px;
+}
+
+.dk-tpl--changelog-split-version .dk-release.dk-card {
+	background: transparent;
+	border: 0;
+	border-top: 1px solid var(--dk-color-border);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.dk-tpl--changelog-split-version .dk-release .dk-cat__head {
+	position: sticky;
+	top: 32px;
+}
+
+/* Changelog: boxed grid */
+.dk-tpl--changelog-boxed-grid .dk-timeline {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: none;
+	align-items: start;
+}
+
+.dk-tpl--changelog-boxed-grid .dk-release.dk-card {
+	border-left: 4px solid var(--dk-color-primary);
+}
+
+/* Pricing: highlight plan */
+.dk-tpl--pricing-highlight .dk-plans {
+	align-items: center;
+}
+
+.dk-tpl--pricing-highlight .dk-plan--featured.dk-card {
+	background: var(--dk-color-primary);
+	color: var(--dk-color-primary-foreground);
+	border-color: var(--dk-color-primary);
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+	transform: scale(1.05);
+	z-index: 1;
+}
+
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-cat__title,
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-price,
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-muted {
+	color: inherit;
+}
+
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-btn--primary {
+	background: var(--dk-color-primary-foreground);
+	color: var(--dk-color-primary);
+	border-color: var(--dk-color-primary-foreground);
+}
+
+/* Pricing: plan rows */
+.dk-tpl--pricing-rows .dk-plans {
+	grid-template-columns: 1fr;
+}
+
+.dk-tpl--pricing-rows .dk-plan .dk-card__body {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 32px;
+}
+
+.dk-tpl--pricing-rows .dk-plan .dk-features {
+	flex: 1 1 260px;
+}
+
+/* Pricing: minimal columns */
+.dk-tpl--pricing-minimal .dk-plans {
+	gap: 0;
+}
+
+.dk-tpl--pricing-minimal .dk-plan.dk-card {
+	background: transparent;
+	border: 0;
+	border-left: 1px solid var(--dk-color-border);
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.dk-tpl--pricing-minimal .dk-plan.dk-card:first-child {
+	border-left: 0;
+}
+
+.dk-tpl--pricing-minimal .dk-plan--featured.dk-card {
+	box-shadow: inset 0 3px 0 var(--dk-color-primary);
+}
+
+/* Pricing: bold headers */
+.dk-tpl--pricing-bold-header .dk-plan.dk-card {
+	overflow: hidden;
+}
+
+.dk-tpl--pricing-bold-header .dk-plan .dk-cat__title {
+	margin: calc(var(--dk-card-px) * -1) calc(var(--dk-card-py) * -1) 4px;
+	padding: 14px var(--dk-card-py);
+	background: var(--dk-color-primary);
+	color: var(--dk-color-primary-foreground);
+}
+
+@media (max-width: 782px) {
+	.dk-tpl--docs-hero-cards .dk-catgrid,
+	.dk-tpl--docs-sidebar-index .dk-catgrid,
+	.dk-tpl--kb-hero-tiles .dk-kbgrid,
+	.dk-tpl--changelog-boxed-grid .dk-timeline {
+		grid-template-columns: 1fr;
+	}
+
+	.dk-tpl--docs-index-columns .dk-catgrid {
+		column-count: 1;
+	}
+
+	.dk-tpl--changelog-compact-table .dk-release .dk-card__body,
+	.dk-tpl--changelog-split-version .dk-release .dk-card__body {
+		display: block;
+	}
+
+	.dk-tpl--changelog-split-version .dk-release .dk-cat__head {
+		position: static;
+	}
+
+	.dk-tpl--pricing-highlight .dk-plan--featured.dk-card {
+		transform: none;
+	}
+
+	.dk-tpl--pricing-minimal .dk-plan.dk-card {
+		border-left: 0;
+		border-top: 1px solid var(--dk-color-border);
+	}
+}

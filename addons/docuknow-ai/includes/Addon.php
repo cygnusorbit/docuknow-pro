@@ -38,11 +38,34 @@ final class Addon {
 	 * Start the add-on.
 	 */
 	public static function init(): void {
+		add_filter( 'docuknow_ai_providers', array( self::class, 'built_in' ), 5 );
+		Writer::init();
+		Compile::init();
+		Chat::init();
+		Screen::init();
 		do_action( 'docuknow_ai_loaded' );
 	}
 
 	/**
-	 * Providers registered by other plugins.
+	 * The built-in providers, set up from the saved settings.
+	 *
+	 * @param mixed $list Providers added so far.
+	 * @return array<int,Provider>
+	 */
+	public static function built_in( $list ): array {
+		$s    = Settings::get();
+		$list = is_array( $list ) ? $list : array();
+		array_unshift(
+			$list,
+			new Providers\Mock(),
+			new Providers\Claude( $s['key'], $s['model'] ),
+			new Providers\OpenAI( $s['key'], $s['model'], $s['base_url'] )
+		);
+		return $list;
+	}
+
+	/**
+	 * Providers registered by this add-on and by other plugins.
 	 *
 	 * @return Provider[]
 	 */

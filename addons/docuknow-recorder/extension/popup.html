@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DocuKnow Recorder</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>DocuKnow Recorder</h1>
+<details id="conn">
+	<summary>Connection</summary>
+	<label>Connection address<input id="url" type="url" placeholder="https://example.com/wp-json/docuknow-recorder/v1"></label>
+	<label>Username<input id="user" type="text" autocomplete="off"></label>
+	<label>Application password<input id="pass" type="password" autocomplete="off"></label>
+	<div class="row"><button id="save" type="button">Save</button><button id="test" type="button">Test connection</button></div>
+</details>
+<label>Guide title<input id="title" type="text" maxlength="120" placeholder="How to ..."></label>
+<div class="row">
+	<button id="start" type="button" class="primary">Start recording</button>
+	<button id="stop" type="button" hidden>Stop</button>
+</div>
+<ol id="steps"></ol>
+<div class="row">
+	<button id="send" type="button" class="primary" hidden>Send as draft</button>
+	<button id="clear" type="button" hidden>Clear steps</button>
+</div>
+<p id="msg" role="status"></p>
+<p class="note">Screenshots can show private data. Check every step before sending. Password fields are never recorded.</p>
+<script src="popup.js"></script>
+</body>
+</html>

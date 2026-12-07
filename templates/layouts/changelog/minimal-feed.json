@@ -1,0 +1,23 @@
+{
+	"name": "Minimal feed",
+	"description": "A narrow, plain, blog style feed.",
+	"order": 2,
+	"layout": {
+		"id": "page",
+		"type": "page",
+		"children": [
+			{
+				"id": "main",
+				"type": "region",
+				"region": "main",
+				"children": [
+					{
+						"id": "c0",
+						"type": "component",
+						"component": "changelog.list"
+					}
+				]
+			}
+		]
+	}
+}
