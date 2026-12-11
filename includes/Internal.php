@@ -86,16 +86,18 @@ final class Internal {
 	}
 
 	/**
-	 * Archives and searches on the front end.
+	 * Archives, searches and REST searches on the front end, for every query that can return docs (P200).
 	 *
 	 * @param \WP_Query $query Query.
 	 */
 	public static function hide_main( $query ): void {
-		if ( is_admin() || ! $query instanceof \WP_Query || ! $query->is_main_query() || is_user_logged_in() ) {
+		if ( ( is_admin() && ! wp_doing_ajax() ) || ! $query instanceof \WP_Query || is_user_logged_in() ) {
 			return;
 		}
-		$types = (array) $query->get( 'post_type' );
-		if ( ! in_array( 'dk_doc', $types, true ) && ! $query->is_tax( array( 'dk_kb', 'dk_doc_cat' ) ) ) {
+		$types   = (array) $query->get( 'post_type' );
+		$any     = in_array( 'any', $types, true ) || ( $query->is_search() && array() === array_filter( $types ) );
+		$has_doc = in_array( 'dk_doc', $types, true ) || $any;
+		if ( ! $has_doc && ! ( $query->is_main_query() && $query->is_tax( array( 'dk_kb', 'dk_doc_cat' ) ) ) ) {
 			return;
 		}
 		$args = self::hide_args( array( 'meta_query' => (array) $query->get( 'meta_query' ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query

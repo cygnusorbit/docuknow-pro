@@ -320,8 +320,8 @@ final class Tools {
 		wp_nonce_field( 'docuknow_pro_localize' );
 		echo '<p><button type="submit" class="button" id="dkp-localize"' . disabled( ! $active, true, false ) . '>' . esc_html__( 'Copy images to Media Library', 'docuknow-pro' ) . '</button></p></form></div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Markdown export (Git sync, preview)', 'docuknow-pro' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'Download all documentations as Markdown files with front matter, ready to commit to a Git repository. Pushing to a repository from here is planned and not available yet.', 'docuknow-pro' ) . '</p>';
+		echo '<div class="dkx-card"><h2>' . esc_html__( 'Markdown export', 'docuknow-pro' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'Download all documentations as Markdown files with front matter, ready to commit to a Git repository. To pull Markdown from GitHub into docs, use Settings, Integrations, Git sync.', 'docuknow-pro' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_markdown" />';
 		wp_nonce_field( 'docuknow_pro_markdown' );
 		echo '<p><button type="submit" class="button"' . disabled( ! $active, true, false ) . '>' . esc_html__( 'Download Markdown zip', 'docuknow-pro' ) . '</button></p></form></div></div>';

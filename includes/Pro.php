@@ -64,6 +64,7 @@ final class Pro {
 		LinkHealth::init();
 		Insights::init();
 		Tools::init();
+		IntegrationsScreen::init();
 		Addons::init();
 		do_action( 'docuknow_pro_loaded' );
 	}

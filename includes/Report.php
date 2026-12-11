@@ -89,9 +89,17 @@ final class Report {
 					'no'    => $n,
 				);
 			}
-			$review = (string) get_post_meta( $post->ID, 'dk_review_date', true );
-			if ( '' !== $review && $review < $today ) {
-				$stale[] = wp_strip_all_tags( get_the_title( $post ) );
+			if ( ! class_exists( '\DocuKnow\Modules\Docs\StaleRule' ) ) {
+				$review = (string) get_post_meta( $post->ID, 'dk_review_date', true );
+				if ( '' !== $review && $review < $today ) {
+					$stale[] = wp_strip_all_tags( get_the_title( $post ) );
+				}
+			}
+		}
+		if ( class_exists( '\DocuKnow\Modules\Docs\StaleRule' ) ) {
+			// Same rule as the Stale documentations screen (review date, and age when switched on).
+			foreach ( \DocuKnow\Modules\Docs\StaleRule::docs() as $row ) {
+				$stale[] = wp_strip_all_tags( get_the_title( $row['post'] ) );
 			}
 		}
 		usort(

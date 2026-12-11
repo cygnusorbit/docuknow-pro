@@ -2,14 +2,14 @@
 Contributors: docuknow
 Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Pro features for DocuKnow: more template packs, per-module themes and layouts, internal docs, custom CSS, email report, website import and Markdown export.
+Pro features for DocuKnow: API docs, Git sync, help desk import, Instant Answer, more template packs, internal docs, custom CSS, email report and more.
 
 == Description ==
 
@@ -22,6 +22,10 @@ DocuKnow Pro extends the free DocuKnow plugin. DocuKnow must be installed and ac
 * Internal docs, visible only to people you choose.
 * Custom CSS.
 * Email report.
+* API Docs: import an OpenAPI 3, Swagger 2 or Postman collection as one doc per endpoint, and sync it again later.
+* Git sync: pull Markdown docs from a GitHub repository, on demand or every hour or day.
+* Help desk import: move your knowledge base from Help Scout or Zendesk.
+* Instant Answer: a help button on your site that searches your docs and shows the answer in a small panel.
 * Website import.
 * Markdown export.
 * Add-ons, managed from the DocuKnow Pro screen.
@@ -36,6 +40,11 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.4 =
+* New: Settings, Integrations with API Docs (OpenAPI 3, Swagger 2, Postman), Git sync (GitHub), help desk import (Help Scout, Zendesk) and Instant Answer.
+* Improved: the weekly email report uses the same stale rule as the Stale documentations screen.
+* Fixed: internal docs no longer appear in the site search or the WordPress REST search for logged-out visitors.
 
 = 1.0.3 =
 * Sync with core 1.0.3
