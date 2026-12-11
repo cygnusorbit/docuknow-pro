@@ -23,8 +23,51 @@ final class Screen {
 			return;
 		}
 		add_action( 'admin_menu', array( self::class, 'menu' ), 44 );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-rec-tab
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ), 13 );
 		add_action( 'admin_post_docuknow_rec_save', array( self::class, 'save' ) );
 		add_action( 'admin_post_docuknow_rec_download', array( self::class, 'download' ) );
+	}
+
+	/**
+	 * Keep this page out of the sidebar: it is a tab inside Settings.
+	 *
+	 * @param array $slugs Settings tab pages.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
+	}
+
+	/**
+	 * The Recorder tab, placed after the AI tabs (or after MCP when none is present).
+	 *
+	 * @param array $tabs Settings tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$tabs  = (array) $tabs;
+		$after = 'mcp';
+		foreach ( array( 'ailay', 'aipro', 'ai' ) as $key ) {
+			if ( isset( $tabs[ $key ] ) ) {
+				$after = $key;
+				break;
+			}
+		}
+		$entry = array( __( 'Recorder', 'docuknow-recorder' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		$out   = array();
+		$added = false;
+		foreach ( $tabs as $key => $tab ) {
+			$out[ $key ] = $tab;
+			if ( $after === $key ) {
+				$out['recorder'] = $entry;
+				$added           = true;
+			}
+		}
+		if ( ! $added ) {
+			$out['recorder'] = $entry;
+		}
+		return $out;
 	}
 
 	/**
@@ -87,7 +130,8 @@ final class Screen {
 			wp_die( esc_html__( 'You do not have permission to open this page.', 'docuknow-recorder' ) );
 		}
 		$msg = isset( $_GET['dkrec_m'] ) ? sanitize_key( wp_unslash( $_GET['dkrec_m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-		Ui::open( __( 'DocuKnow Recorder', 'docuknow-recorder' ) );
+		Ui::open( __( 'Settings', 'docuknow-recorder' ) );
+		echo '<div class="dkx-settings">' . Ui::nav( 'recorder' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( ! Addon::licensed() ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use the recorder.', 'docuknow-recorder' ) . '</p></div>';
 		}
@@ -110,6 +154,7 @@ final class Screen {
 		}
 		echo '<p><a class="dk-btn dk-btn--primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=docuknow_rec_download' ), 'docuknow_rec_download' ) ) . '">' . esc_html__( 'Download the extension (zip)', 'docuknow-recorder' ) . '</a></p>';
 		echo '<p class="description">' . esc_html__( 'Works in Chrome, Edge, Brave and other Chromium browsers. Screenshots may show private data: review each step before you send. Password fields are never recorded.', 'docuknow-recorder' ) . '</p></div>';
+		echo '</div></div>';
 		Ui::close();
 	}
 }

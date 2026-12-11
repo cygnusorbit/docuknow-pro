@@ -23,8 +23,43 @@ final class Screen {
 			return;
 		}
 		add_action( 'admin_menu', array( self::class, 'menu' ), 41 );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-ai-tab
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ) );
 		add_action( 'admin_post_docuknow_ai_save', array( self::class, 'save' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+	}
+
+	/**
+	 * Keep the AI page out of the sidebar: it is a tab inside Settings.
+	 *
+	 * @param array $slugs Settings tab pages.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
+	}
+
+	/**
+	 * The AI Settings tab, placed after MCP.
+	 *
+	 * @param array $tabs Settings tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$entry = array( __( 'AI Settings', 'docuknow-ai' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		$out   = array();
+		$added = false;
+		foreach ( (array) $tabs as $key => $tab ) {
+			$out[ $key ] = $tab;
+			if ( 'mcp' === $key ) {
+				$out['ai'] = $entry;
+				$added     = true;
+			}
+		}
+		if ( ! $added ) {
+			$out['ai'] = $entry;
+		}
+		return $out;
 	}
 
 	/**
@@ -92,7 +127,8 @@ final class Screen {
 		$s     = Settings::get();
 		$usage = Usage::get();
 		$msg   = isset( $_GET['dkai_m'] ) ? sanitize_key( wp_unslash( $_GET['dkai_m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-		Ui::open( __( 'DocuKnow AI', 'docuknow-ai' ) );
+		Ui::open( __( 'Settings', 'docuknow-ai' ) );
+		echo '<div class="dkx-settings">' . Ui::nav( 'ai' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( 'saved' === $msg ) {
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Saved.', 'docuknow-ai' ) . '</p></div>';
 		}
@@ -136,6 +172,7 @@ final class Screen {
 			echo '</tbody></table>';
 		}
 		echo '</div>';
+		echo '</div></div>';
 		Ui::close();
 	}
 }

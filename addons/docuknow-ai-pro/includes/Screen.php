@@ -23,9 +23,46 @@ final class Screen {
 			return;
 		}
 		add_action( 'admin_menu', array( self::class, 'menu' ), 42 );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-aipro-tab
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ), 11 );
 		add_action( 'admin_post_docuknow_aipro_save', array( self::class, 'save' ) );
 		add_action( 'admin_post_docuknow_aipro_reset', array( self::class, 'reset' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+	}
+
+	/**
+	 * Keep this page out of the sidebar: it is a tab inside Settings.
+	 *
+	 * @param array $slugs Settings tab pages.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
+	}
+
+	/**
+	 * The AI Pro Settings tab, placed after AI Settings (or after MCP when that tab is missing).
+	 *
+	 * @param array $tabs Settings tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$tabs  = (array) $tabs;
+		$after = isset( $tabs['ai'] ) ? 'ai' : 'mcp';
+		$entry = array( __( 'AI Pro Settings', 'docuknow-ai-pro' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		$out   = array();
+		$added = false;
+		foreach ( $tabs as $key => $tab ) {
+			$out[ $key ] = $tab;
+			if ( $after === $key ) {
+				$out['aipro'] = $entry;
+				$added        = true;
+			}
+		}
+		if ( ! $added ) {
+			$out['aipro'] = $entry;
+		}
+		return $out;
 	}
 
 	/**
@@ -119,7 +156,8 @@ final class Screen {
 		}
 		$s   = Settings::get();
 		$msg = isset( $_GET['dkaip_m'] ) ? sanitize_key( wp_unslash( $_GET['dkaip_m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-		Ui::open( __( 'DocuKnow AI Pro', 'docuknow-ai-pro' ) );
+		Ui::open( __( 'Settings', 'docuknow-ai-pro' ) );
+		echo '<div class="dkx-settings">' . Ui::nav( 'aipro' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( ! Addon::licensed() ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use AI Pro.', 'docuknow-ai-pro' ) . '</p></div>';
 		}
@@ -175,6 +213,7 @@ final class Screen {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_reset" />';
 		wp_nonce_field( 'docuknow_aipro_reset' );
 		echo '<p><button type="submit" class="dk-btn">' . esc_html__( 'Delete all stored questions and emails', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+		echo '</div></div>';
 		Ui::close();
 	}
 }

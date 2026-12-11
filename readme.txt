@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.3 =
+* Sync with core 1.0.3
 
 = 1.0.2 =
 * Four extra ready-made layouts for each of Documentation, Knowledge base, Changelog and Pricing (16 in total) on the Templates screen.

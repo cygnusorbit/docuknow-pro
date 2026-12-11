@@ -26,9 +26,52 @@ final class Screen {
 			return;
 		}
 		add_action( 'admin_menu', array( self::class, 'menu' ), 43 );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-ailay-tab
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ), 12 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'wp_ajax_docuknow_ailay_generate', array( self::class, 'generate' ) );
 		add_action( 'wp_ajax_docuknow_ailay_save', array( self::class, 'save' ) );
+	}
+
+	/**
+	 * Keep this page out of the sidebar: it is a tab inside Settings.
+	 *
+	 * @param array $slugs Settings tab pages.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
+	}
+
+	/**
+	 * The AI Layouts tab, placed after the other AI tabs.
+	 *
+	 * @param array $tabs Settings tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$tabs  = (array) $tabs;
+		$after = 'mcp';
+		foreach ( array( 'aipro', 'ai' ) as $key ) {
+			if ( isset( $tabs[ $key ] ) ) {
+				$after = $key;
+				break;
+			}
+		}
+		$entry = array( __( 'AI Layouts', 'docuknow-ai-layouts' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		$out   = array();
+		$added = false;
+		foreach ( $tabs as $key => $tab ) {
+			$out[ $key ] = $tab;
+			if ( $after === $key ) {
+				$out['ailay'] = $entry;
+				$added        = true;
+			}
+		}
+		if ( ! $added ) {
+			$out['ailay'] = $entry;
+		}
+		return $out;
 	}
 
 	/**
@@ -133,7 +176,8 @@ final class Screen {
 			'changelog' => __( 'Changelog', 'docuknow-ai-layouts' ),
 			'pricing'   => __( 'Pricing', 'docuknow-ai-layouts' ),
 		);
-		Ui::open( __( 'Build with AI layouts', 'docuknow-ai-layouts' ) );
+		Ui::open( __( 'Settings', 'docuknow-ai-layouts' ) );
+		echo '<div class="dkx-settings">' . Ui::nav( 'ailay' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( ! Addon::licensed() ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'You can try the builder, but saving a pack needs an active DocuKnow Pro license.', 'docuknow-ai-layouts' ) . '</p></div>';
 		}
@@ -149,6 +193,7 @@ final class Screen {
 		echo '<div class="dkx-card" data-dkailay-preview hidden><h2>' . esc_html__( 'Preview', 'docuknow-ai-layouts' ) . '</h2><div data-dkailay-body></div>';
 		echo '<p><label for="dkailay-name"><strong>' . esc_html__( 'Pack name', 'docuknow-ai-layouts' ) . '</strong></label><br /><input id="dkailay-name" type="text" class="regular-text" maxlength="60" /></p>';
 		echo '<p><button type="button" class="dk-btn dk-btn--primary" data-dkailay-save>' . esc_html__( 'Save as a pack', 'docuknow-ai-layouts' ) . '</button></p></div>';
+		echo '</div></div>';
 		Ui::close();
 	}
 }
