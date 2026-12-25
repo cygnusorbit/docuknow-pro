@@ -1,0 +1,25 @@
+{
+	"id": "mono",
+	"name": "Mono",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "pro",
+	"modules": [
+		"docs",
+		"kb",
+		"changelog",
+		"pricing"
+	],
+	"description": "Editorial black and white: newspaper index, ruled rows, data-table changelog.",
+	"series": {
+		"order": 3,
+		"icon": "file",
+		"tagline": "Editorial, high contrast, no frills.",
+		"layouts": {
+			"docs": "index-columns",
+			"kb": "row-list",
+			"changelog": "compact-table",
+			"pricing": "minimal"
+		}
+	}
+}

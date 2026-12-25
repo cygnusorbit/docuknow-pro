@@ -331,3 +331,229 @@
 		border-top: 1px solid var(--dk-color-border);
 	}
 }
+
+/* P214 refresh for the Pro layouts ------------------------------------- */
+/* Docs: compact list - plain left-aligned header */
+.dk-tpl--docs-compact-list .dk-hero { padding: 0 0 8px; background: none; border-radius: 0; text-align: left; }
+.dk-tpl--docs-compact-list .dk-hero__sub { margin: 0 0 18px; }
+.dk-tpl--docs-compact-list .dk-hero .dk-live { max-width: 640px; margin: 0; }
+
+/* Knowledge base: compact tiles - room for the text */
+.dk-tpl--kb-compact-tiles .dk-kbgrid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.dk-tpl--kb-compact-tiles .dk-kbcard .dk-card__body { padding: 24px 18px 22px; }
+.dk-tpl--kb-compact-tiles .dk-kbcard .dk-cat__title { font-size: 16px; }
+.dk-tpl--kb-compact-tiles .dk-kbcard .dk-muted { font-size: 13.5px; }
+
+/* Pricing: highlight plan - readable on the fill */
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-price__per,
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-features li,
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-features li.is-in .dk-icon { color: inherit; }
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-price__per { opacity: .85; }
+.dk-tpl--pricing-highlight .dk-plan--featured .dk-features { border-top-color: rgba(255, 255, 255, .28); }
+
+/* Pricing: plan rows - compact button at the end of the row */
+.dk-tpl--pricing-rows .dk-plan .dk-card__body > .dk-btn { width: auto; min-width: 160px; margin-top: 0; }
+.dk-tpl--pricing-rows .dk-plan .dk-features { margin: 0; padding: 0; border-top: 0; }
+.dk-tpl--pricing-rows .dk-plan .dk-features + .dk-btn { margin-top: 0; }
+
+/* Pricing: bold headers - band to the card edges */
+.dk-tpl--pricing-bold-header .dk-plan .dk-cat__title { margin: -28px -28px 6px; padding: 14px 28px; }
+.dk-tpl--pricing-bold-header .dk-plan--featured .dk-card__body > .dk-badge { top: 10px; right: 12px; background: var(--dk-color-primary-foreground); }
+
+/* P216 plan rows: full-width button on narrow screens */
+@media (max-width: 782px) {
+	.dk-tpl--pricing-rows .dk-plan .dk-card__body > .dk-btn { width: 100%; }
+}
+
+/* P217 Docs: distinct looks for the Pro layouts ----------------------- */
+/* Hero and cards = Intercom: brand banner, cards float over its edge */
+.dk.dk-tpl--docs-hero-cards .dk-hero { padding: 64px 24px 112px; border-radius: 20px; background: var(--dk-color-primary); }
+.dk.dk-tpl--docs-hero-cards .dk-hero__title { font-size: clamp(30px, 3.6vw, 42px); color: var(--dk-color-primary-foreground); }
+.dk.dk-tpl--docs-hero-cards .dk-hero__sub { color: var(--dk-color-primary-foreground); opacity: .85; }
+.dk.dk-tpl--docs-hero-cards .dk-hero .dk-search { border-color: transparent; }
+.dk.dk-tpl--docs-hero-cards .dk-region--main { position: relative; margin-top: -84px; padding: 0 24px; }
+.dk.dk-tpl--docs-hero-cards .dk-viewbar { color: var(--dk-color-primary-foreground); }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat.dk-card { border-color: transparent; border-radius: 16px; box-shadow: 0 18px 40px -22px rgba(16, 24, 40, .35); }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body { padding: 24px 24px 20px; }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head { flex-direction: column; align-items: flex-start; margin: 0 0 12px; padding: 0; background: none; border: 0; }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__icon { width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--dk-color-primary); color: var(--dk-color-primary-foreground); }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__title { font-size: 19px; }
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-list,
+.dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat { margin-left: 0; margin-right: 0; }
+.dk.dk-tpl--docs-hero-cards .dk-cat__more { margin-left: 0; }
+
+/* Compact list = Stripe docs: no boxes, ruled sections, two link columns */
+.dk.dk-tpl--docs-compact-list .dk-catgrid { gap: 0; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat.dk-card { background: none; border: 0; border-top: 1px solid var(--dk-color-border); border-radius: 0; box-shadow: none; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body { padding: 22px 0 18px; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head { margin: 0 0 10px; padding: 0; background: none; border: 0; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__icon { display: none; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__title { font-size: 20px; letter-spacing: -0.01em; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__count { border: 0; background: none; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 32px; margin-left: 0; margin-right: 0; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat { margin-left: 0; margin-right: 0; }
+.dk.dk-tpl--docs-compact-list .dk-catgrid .dk-list li > .dk-icon { color: var(--dk-color-primary); }
+.dk.dk-tpl--docs-compact-list .dk-catgrid .dk-list a { color: var(--dk-color-link, var(--dk-color-primary)); }
+.dk.dk-tpl--docs-compact-list .dk-cat__more { margin-left: 0; border: 0; padding: 4px 0; background: none; color: var(--dk-color-primary); }
+
+/* Sidebar index = GitBook: split header, accent-edge cards, tinted side list */
+.dk.dk-tpl--docs-sidebar-index .dk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 440px); column-gap: 40px; align-items: center; padding: 32px 36px; text-align: left; background: none; border: 1px solid var(--dk-color-border); }
+.dk.dk-tpl--docs-sidebar-index .dk-hero__title { grid-column: 1; margin: 0 0 6px; font-size: clamp(24px, 2.6vw, 30px); }
+.dk.dk-tpl--docs-sidebar-index .dk-hero__sub { grid-column: 1; margin: 0; }
+.dk.dk-tpl--docs-sidebar-index .dk-hero .dk-live { grid-column: 2; grid-row: 1 / span 2; width: 100%; margin: 0; }
+.dk.dk-tpl--docs-sidebar-index .dk-hero .dk-search { box-shadow: none; }
+.dk.dk-tpl--docs-sidebar-index .dk-recent { border: 0; border-radius: 14px; background: var(--dk-color-muted); }
+.dk.dk-tpl--docs-sidebar-index .dk-catgrid > .dk-cat.dk-card { border-left: 3px solid var(--dk-color-primary); border-radius: 6px 14px 14px 6px; }
+.dk.dk-tpl--docs-sidebar-index .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head { background: none; border-bottom-style: dashed; }
+.dk.dk-tpl--docs-sidebar-index .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__icon { border: 0; background: var(--dk-color-accent); color: var(--dk-color-primary); }
+
+/* Index columns = newspaper: inverted banner, ruled columns */
+.dk.dk-tpl--docs-index-columns .dk-hero { border-radius: 4px; background: var(--dk-color-foreground); }
+.dk.dk-tpl--docs-index-columns .dk-hero__title { color: var(--dk-color-background); font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: 0; }
+.dk.dk-tpl--docs-index-columns .dk-hero__sub { color: var(--dk-color-background); opacity: .75; }
+.dk.dk-tpl--docs-index-columns .dk-hero .dk-search { border-color: transparent; border-radius: 4px; }
+.dk.dk-tpl--docs-index-columns .dk-hero .dk-search .dk-btn { border-radius: 3px; }
+.dk.dk-tpl--docs-index-columns .dk-catgrid { column-rule: 1px solid var(--dk-color-border); }
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head { margin: 0 0 8px; padding: 0 0 8px; border-bottom: 2px solid var(--dk-color-foreground); }
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__icon { display: none; }
+.dk.dk-tpl--docs-index-columns .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head .dk-cat__count { border: 0; background: none; }
+
+@media (max-width: 782px) {
+	.dk.dk-tpl--docs-hero-cards .dk-region--main { margin-top: -64px; padding: 0 12px; }
+	.dk.dk-tpl--docs-sidebar-index .dk-hero { display: block; padding: 24px 20px; }
+	.dk.dk-tpl--docs-sidebar-index .dk-hero__sub { margin: 0 0 16px; }
+	.dk.dk-tpl--docs-compact-list .dk-catgrid > .dk-cat > .dk-card__body > .dk-list { grid-template-columns: 1fr; }
+}
+
+/* P218 KB: distinct looks for the Pro layouts ------------------------- */
+/* Hero and big tiles = Zendesk: brand banner, tinted tiles, round icon */
+.dk.dk-tpl--kb-hero-tiles .dk-hero { padding: 64px 24px; border-radius: 20px; }
+.dk.dk-tpl--kb-hero-tiles .dk-hero__title { font-size: clamp(30px, 3.6vw, 42px); color: var(--dk-color-primary-foreground); }
+.dk.dk-tpl--kb-hero-tiles .dk-hero .dk-search { border-color: transparent; }
+.dk.dk-tpl--kb-hero-tiles .dk-kbgrid .dk-kbcard { border-color: transparent; border-radius: 18px; background: var(--dk-color-accent); }
+.dk.dk-tpl--kb-hero-tiles .dk-kbgrid .dk-kbcard .dk-card__body { padding: 40px 28px 34px; }
+.dk.dk-tpl--kb-hero-tiles .dk-kbgrid .dk-kbcard .dk-cat__icon { width: 64px; height: 64px; border: 0; border-radius: 999px; background: var(--dk-color-primary); color: var(--dk-color-primary-foreground); box-shadow: 0 10px 24px -12px var(--dk-color-primary); }
+.dk.dk-tpl--kb-hero-tiles .dk-kbgrid .dk-kbcard .dk-cat__title { font-size: 21px; }
+.dk.dk-tpl--kb-hero-tiles .dk-kbgrid .dk-kbcard .dk-cat__count { background: var(--dk-color-card, #fff); }
+
+/* Row list = Linear: underline search, ruled rows with a chevron */
+.dk.dk-tpl--kb-row-list .dk-hero { padding: 8px 0 32px; text-align: left; background: none; border-radius: 0; }
+.dk.dk-tpl--kb-row-list .dk-hero__title { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -0.03em; }
+.dk.dk-tpl--kb-row-list .dk-hero__sub { margin: 0 0 18px; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-live { max-width: 620px; margin: 0; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-search { padding: 0; border: 0; border-bottom: 2px solid var(--dk-color-foreground); border-radius: 0; background: none; box-shadow: none; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-search:focus-within { border-color: var(--dk-color-primary); box-shadow: none; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-search::before { left: 2px; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-search .dk-input { padding-left: 30px; font-size: 17px; }
+.dk.dk-tpl--kb-row-list .dk-hero .dk-search .dk-btn { min-height: 38px; padding: 0 16px; border-radius: 999px; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid { gap: 0; border-top: 1px solid var(--dk-color-border); }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard { border: 0; border-bottom: 1px solid var(--dk-color-border); border-radius: 0; background: none; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard:hover { box-shadow: none; transform: none; background: var(--dk-color-muted); }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-card__body { position: relative; display: grid; grid-template-columns: 40px minmax(160px, 260px) minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 18px 48px 18px 12px; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-cat__head { display: contents; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-cat__icon { width: 40px; height: 40px; border: 1px solid var(--dk-color-border); border-radius: 10px; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-cat__title { margin: 0; font-size: 16px; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-cat__count { font-size: 12.5px; color: var(--dk-color-muted-foreground); }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-muted { margin: 0; }
+.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-card__body::after { content: ""; position: absolute; top: 50%; right: 16px; width: 18px; height: 18px; margin-top: -9px; background: var(--dk-color-muted-foreground); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Split with recent = Help Scout: numbered recent list, colour-band cards */
+.dk.dk-tpl--kb-split-recent .dk-recent { border: 0; background: none; box-shadow: none; }
+.dk.dk-tpl--kb-split-recent .dk-recent .dk-card__body { padding: 0; }
+.dk.dk-tpl--kb-split-recent .dk-recent .dk-list { counter-reset: dkrecent; }
+.dk.dk-tpl--kb-split-recent .dk-recent .dk-list li { position: relative; padding: 12px 0 12px 44px; counter-increment: dkrecent; }
+.dk.dk-tpl--kb-split-recent .dk-recent .dk-list li::before { content: counter(dkrecent, decimal-leading-zero); position: absolute; top: 12px; left: 0; font-size: 20px; font-weight: 700; line-height: 1.1; color: var(--dk-color-primary); opacity: .55; }
+.dk.dk-tpl--kb-split-recent .dk-kbgrid .dk-kbcard { overflow: hidden; border-radius: 14px; }
+.dk.dk-tpl--kb-split-recent .dk-kbgrid .dk-kbcard .dk-card__body { padding: 0 20px 22px; }
+.dk.dk-tpl--kb-split-recent .dk-kbgrid .dk-kbcard .dk-cat__head { flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 -20px 12px; padding: 26px 20px 0; background: linear-gradient(var(--dk-color-primary), var(--dk-color-primary)) top / 100% 52px no-repeat; }
+.dk.dk-tpl--kb-split-recent .dk-kbgrid .dk-kbcard .dk-cat__icon { width: 52px; height: 52px; border: 3px solid var(--dk-color-card, #fff); border-radius: 14px; background: var(--dk-color-accent); color: var(--dk-color-primary); }
+.dk.dk-tpl--kb-split-recent .dk-kbgrid .dk-kbcard .dk-cat__title { font-size: 17px; }
+
+/* Compact tiles = app launcher: dotted banner, square icon-first tiles */
+.dk.dk-tpl--kb-compact-tiles .dk-hero { background-color: var(--dk-color-muted); background-image: radial-gradient(var(--dk-color-border) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard { aspect-ratio: 1 / 1; border-radius: 22px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-card__body { display: flex; height: 100%; flex-direction: column; justify-content: center; padding: 18px 14px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-cat__head { gap: 12px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-cat__icon { width: 60px; height: 60px; border: 0; border-radius: 18px; background: linear-gradient(135deg, var(--dk-color-primary), var(--dk-color-primary-hover, var(--dk-color-primary))); color: var(--dk-color-primary-foreground); }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-cat__title { margin: 0 0 4px; font-size: 15px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-cat__count { padding: 0; background: none; font-size: 12px; }
+.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard .dk-muted { display: none; }
+
+@media (max-width: 782px) {
+	.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-card__body { grid-template-columns: 40px minmax(0, 1fr); row-gap: 6px; }
+	.dk.dk-tpl--kb-row-list .dk-kbgrid .dk-kbcard .dk-muted { grid-column: 2; }
+	.dk.dk-tpl--kb-compact-tiles .dk-kbgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* P219 Changelog: distinct looks for the Pro layouts ------------------ */
+/* Compact table = data table: mono versions, zebra rows, dot + text types */
+.dk.dk-tpl--changelog-compact-table .dk-release.dk-card:nth-child(even) { background: var(--dk-color-muted); }
+.dk.dk-tpl--changelog-compact-table .dk-release .dk-cat__title a { padding: 0; border: 0; background: none; color: var(--dk-color-foreground); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 15px; }
+.dk.dk-tpl--changelog-compact-table .dk-release .dk-cat__head time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+.dk.dk-tpl--changelog-compact-table .dk-release .dk-release__title { font-size: 16px; }
+.dk.dk-tpl--changelog-compact-table .dk-changes .dk-badge { min-width: 86px; justify-content: flex-start; padding: 0; border: 0; background: none; font-size: 12.5px; font-weight: 600; }
+.dk.dk-tpl--changelog-compact-table .dk-changes .dk-badge::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+
+/* Minimal feed = Linear: date eyebrow, large titles, plain coloured labels */
+.dk.dk-tpl--changelog-minimal-feed .dk-release.dk-card { padding: 34px 0; }
+.dk.dk-tpl--changelog-minimal-feed .dk-release .dk-card__body { display: flex; flex-direction: column; }
+.dk.dk-tpl--changelog-minimal-feed .dk-release .dk-cat__head { order: 0; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 12px; margin: 0 0 8px; }
+.dk.dk-tpl--changelog-minimal-feed .dk-release .dk-cat__head time { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dk.dk-tpl--changelog-minimal-feed .dk-release .dk-cat__title a { padding: 1px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+.dk.dk-tpl--changelog-minimal-feed .dk-release .dk-release__title { order: 1; margin: 0 0 16px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+.dk.dk-tpl--changelog-minimal-feed .dk-changes { order: 2; }
+.dk.dk-tpl--changelog-minimal-feed .dk-changes li { gap: 14px; padding: 4px 0; font-size: 15.5px; }
+.dk.dk-tpl--changelog-minimal-feed .dk-changes .dk-badge { min-width: 72px; justify-content: flex-start; padding: 0; border: 0; background: none; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Sticky version = Vercel: big mono version column, ruled notes */
+.dk.dk-tpl--changelog-split-version .dk-release.dk-card { padding: 36px 0; }
+.dk.dk-tpl--changelog-split-version .dk-release .dk-cat__head { gap: 4px; }
+.dk.dk-tpl--changelog-split-version .dk-release .dk-cat__title a { padding: 0; border: 0; background: none; color: var(--dk-color-foreground); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+.dk.dk-tpl--changelog-split-version .dk-release:first-child .dk-cat__title a { color: var(--dk-color-primary); }
+.dk.dk-tpl--changelog-split-version .dk-release .dk-release__title { font-size: 20px; }
+.dk.dk-tpl--changelog-split-version .dk-changes li { padding: 8px 0; border-bottom: 1px solid var(--dk-color-border); }
+.dk.dk-tpl--changelog-split-version .dk-changes li:last-child { border-bottom: 0; }
+.dk.dk-tpl--changelog-split-version .dk-changes .dk-badge { border-radius: 4px; }
+
+/* Boxed grid = kanban: brand header band, lifted boxes */
+.dk.dk-tpl--changelog-boxed-grid .dk-release.dk-card { overflow: hidden; border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 28px -18px rgba(16, 24, 40, .3); }
+.dk.dk-tpl--changelog-boxed-grid .dk-release .dk-cat__head { margin: calc(var(--dk-card-py, 20px) * -1) calc(var(--dk-card-px, 20px) * -1) 14px; padding: 12px var(--dk-card-px, 20px); background: var(--dk-color-primary); }
+.dk.dk-tpl--changelog-boxed-grid .dk-release .dk-cat__head time { color: var(--dk-color-primary-foreground); opacity: .85; }
+.dk.dk-tpl--changelog-boxed-grid .dk-release .dk-cat__title a { border-color: transparent; background: var(--dk-color-primary-foreground); color: var(--dk-color-primary); }
+
+/* P220 Pricing: distinct looks for the Pro layouts ---------------------- */
+/* Highlight plan: soft gradient on the featured fill */
+.dk.dk-tpl--pricing-highlight .dk-plan--featured.dk-card { background: linear-gradient(160deg, var(--dk-color-primary), var(--dk-color-primary-hover, var(--dk-color-primary))); }
+
+/* Minimal columns = Notion: centred, eyebrow names, light big prices */
+.dk.dk-tpl--pricing-minimal .dk-plan .dk-card__body { text-align: center; }
+.dk.dk-tpl--pricing-minimal .dk-plan .dk-cat__title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dk-color-muted-foreground); }
+.dk.dk-tpl--pricing-minimal .dk-plan--featured .dk-cat__title { color: var(--dk-color-primary); }
+.dk.dk-tpl--pricing-minimal .dk-price { margin-top: 12px; font-size: 56px; font-weight: 300; letter-spacing: -0.04em; }
+.dk.dk-tpl--pricing-minimal .dk-plan .dk-features { border-top: 0; }
+.dk.dk-tpl--pricing-minimal .dk-plan .dk-features li { justify-content: center; }
+.dk.dk-tpl--pricing-minimal .dk-plan .dk-card__body > .dk-btn { width: auto; min-height: 0; align-self: center; padding: 6px 2px; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; color: var(--dk-color-foreground); }
+.dk.dk-tpl--pricing-minimal .dk-plan--featured .dk-card__body > .dk-btn { color: var(--dk-color-primary); }
+.dk.dk-tpl--pricing-minimal .dk-plan--featured .dk-card__body > .dk-badge { position: static; align-self: center; margin-top: 8px; box-shadow: none; }
+
+/* Bold headers = ribbon: tall gradient band, centred body, pill buttons */
+.dk.dk-tpl--pricing-bold-header .dk-plan.dk-card { border-radius: 18px; }
+.dk.dk-tpl--pricing-bold-header .dk-plan .dk-card__body { text-align: center; }
+.dk.dk-tpl--pricing-bold-header .dk-plan .dk-cat__title { margin-bottom: 14px; padding: 26px 28px; background: linear-gradient(135deg, var(--dk-color-primary), var(--dk-color-primary-hover, var(--dk-color-primary))); font-size: 20px; letter-spacing: -0.01em; }
+.dk.dk-tpl--pricing-bold-header .dk-plan .dk-features { text-align: left; }
+.dk.dk-tpl--pricing-bold-header .dk-plan .dk-card__body > .dk-btn { border-radius: 999px; }
+
+/* P226 phones, tablets, older browsers */
+@media (max-width: 1024px) {
+	.dk-tpl--docs-sidebar-index .dk-row > .dk-col:first-child,
+	.dk-tpl--kb-split-recent .dk-row > .dk-col:first-child { order: 2; }
+}
+@media (max-width: 480px) {
+	.dk.dk-tpl--changelog-compact-table .dk-changes .dk-badge,
+	.dk.dk-tpl--changelog-minimal-feed .dk-changes .dk-badge { min-width: 0; }
+	.dk.dk-tpl--kb-row-list .dk-hero .dk-search .dk-btn { min-width: 38px; padding: 0 10px; }
+}
+@supports not (aspect-ratio: 1 / 1) {
+	.dk.dk-tpl--kb-compact-tiles .dk-kbgrid .dk-kbcard { min-height: 170px; }
+}

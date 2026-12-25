@@ -7,3 +7,10 @@ dist/
 _to_delete/
 dev-reference/
 Claude outputs/
+# Local files, never pushed
+*.bak
+*.bak-*
+*.log
+.env
+.env.*
+Thumbs.db

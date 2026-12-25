@@ -155,11 +155,11 @@ final class ImportHelper {
 		}
 		if ( $id ) {
 			$post['ID'] = $id;
-			$res        = wp_update_post( $post, true );
+			$res        = wp_update_post( wp_slash( $post ), true );
 			$state      = 'updated';
 		} else {
 			$post['post_status'] = $status;
-			$res                 = wp_insert_post( $post, true );
+			$res                 = wp_insert_post( wp_slash( $post ), true );
 			$state               = 'created';
 		}
 		if ( is_wp_error( $res ) || ! $res ) {

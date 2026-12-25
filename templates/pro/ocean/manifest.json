@@ -4,6 +4,22 @@
 	"version": "1.0.0",
 	"api": 1,
 	"tier": "pro",
-	"modules": ["docs", "kb", "changelog", "pricing"],
-	"description": "Blue brand colors with a sidebar docs layout."
+	"modules": [
+		"docs",
+		"kb",
+		"changelog",
+		"pricing"
+	],
+	"description": "Blue, structured: GitBook-style split header, numbered recent list, sticky versions.",
+	"series": {
+		"order": 4,
+		"icon": "layers",
+		"tagline": "Structured like GitBook and Vercel docs.",
+		"layouts": {
+			"docs": "sidebar-index",
+			"kb": "split-recent",
+			"changelog": "split-version",
+			"pricing": "bold-header"
+		}
+	}
 }

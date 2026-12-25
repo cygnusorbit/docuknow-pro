@@ -5,11 +5,11 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.4
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Pro features for DocuKnow: API docs, Git sync, help desk import, Instant Answer, more template packs, internal docs, custom CSS, email report and more.
+Pro features for DocuKnow: API docs, Git sync, help desk import, Instant Answer, four more series (Hero, Mono, Ocean, Slate), internal docs, custom CSS, email report and more.
 
 == Description ==
 
@@ -17,7 +17,7 @@ DocuKnow Pro extends the free DocuKnow plugin. DocuKnow must be installed and ac
 
 **Pro features**
 
-* More template packs.
+* Four more series: Hero, Mono, Ocean and Slate. Each has its own layout, icons and colour for every module, and you can change each series' colour.
 * Per-module themes and layouts.
 * Internal docs, visible only to people you choose.
 * Custom CSS.
@@ -40,6 +40,14 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fixed: imports keep backslashes in code samples.
+
+= 1.0.5 =
+* New: four series for every module: Hero (new), Mono, Ocean and Slate, each with its own layout, icons and colour you can change.
+* Improved: distinct designs for every Pro template, tuned for phones and tablets.
+* Needs DocuKnow 1.0.5.
 
 = 1.0.4 =
 * New: Settings, Integrations with API Docs (OpenAPI 3, Swagger 2, Postman), Git sync (GitHub), help desk import (Help Scout, Zendesk) and Instant Answer.

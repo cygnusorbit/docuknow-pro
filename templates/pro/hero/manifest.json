@@ -1,0 +1,25 @@
+{
+	"id": "hero",
+	"name": "Hero",
+	"version": "1.0.0",
+	"api": 1,
+	"tier": "pro",
+	"modules": [
+		"docs",
+		"kb",
+		"changelog",
+		"pricing"
+	],
+	"description": "Bold brand banners, floating cards, a filled featured plan. Made to impress.",
+	"series": {
+		"order": 2,
+		"icon": "book",
+		"tagline": "Bold banners and big tiles, like Intercom and Zendesk.",
+		"layouts": {
+			"docs": "hero-cards",
+			"kb": "hero-tiles",
+			"changelog": "boxed-grid",
+			"pricing": "highlight"
+		}
+	}
+}
