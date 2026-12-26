@@ -154,7 +154,7 @@ final class InstantAnswer {
 	 */
 	public static function render( bool $active ): void {
 		$s = self::get();
-		echo '<section class="dkx-card" id="instant"><h2>' . esc_html__( 'Instant Answer', 'docuknow-pro' ) . '</h2>';
+		echo '<section class="dkx-card dkx-card--sec" id="instant"><h2>' . esc_html__( 'Instant Answer', 'docuknow-pro' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'A help button in the corner of your site. Visitors search your docs and read the answer in a small panel, without leaving the page. Internal and private docs are never shown.', 'docuknow-pro' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_instant" />';
 		wp_nonce_field( self::NONCE );

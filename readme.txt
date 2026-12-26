@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,12 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.7 =
+* Improved: tidier Integrations screen.
+* Changed: the licence code uses DocuKnow Pro's own names, so it no longer clashes with other plugins that include the KeyLion SDK.
+* Removed: a style for the old "List view" switch.
+* Needs DocuKnow 1.0.14.
 
 = 1.0.6 =
 * Fixed: imports keep backslashes in code samples.

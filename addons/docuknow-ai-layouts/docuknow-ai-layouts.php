@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DocuKnow AI Layouts
  * Description:       Describe the look of your docs in plain words. The AI builds a layout and colors, checks them against the DocuKnow layout rules, and saves them as a template pack you can pick.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  docuknow
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DOCUKNOW_AILAY_VERSION', '0.1.0' );
+define( 'DOCUKNOW_AILAY_VERSION', '0.1.1' );
 define( 'DOCUKNOW_AILAY_FILE', __FILE__ );
 define( 'DOCUKNOW_AILAY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DOCUKNOW_AILAY_URL', plugin_dir_url( __FILE__ ) );

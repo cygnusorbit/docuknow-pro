@@ -11,6 +11,7 @@
 	var body = document.querySelector( '[data-dkailay-body]' );
 	var nameInput = document.getElementById( 'dkailay-name' );
 	var save = document.querySelector( '[data-dkailay-save]' );
+	var saved = document.querySelector( '[data-dkailay-saved]' ) || status;
 	var draft = '';
 
 	function call( action, data ) {
@@ -37,6 +38,7 @@
 			go.disabled = false;
 			if ( ! res || ! res.success ) { status.textContent = msg( res ); return; }
 			status.textContent = '';
+			saved.textContent = '';
 			draft = res.data.draft;
 			nameInput.value = res.data.name;
 			body.textContent = '';
@@ -73,10 +75,10 @@
 
 	save.addEventListener( 'click', function () {
 		save.disabled = true;
-		status.textContent = cfg.saving;
+		saved.textContent = cfg.saving;
 		call( 'docuknow_ailay_save', { draft: draft, name: nameInput.value } ).then( function ( res ) {
 			save.disabled = false;
-			status.textContent = res && res.success ? cfg.saved : msg( res );
-		} ).catch( function () { save.disabled = false; status.textContent = 'Error'; } );
+			saved.textContent = res && res.success ? cfg.saved : msg( res );
+		} ).catch( function () { save.disabled = false; saved.textContent = 'Error'; } );
 	} );
 }() );

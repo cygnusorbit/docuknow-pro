@@ -281,7 +281,7 @@ final class GitSync {
 	 */
 	public static function render( bool $active ): void {
 		$s = self::get();
-		echo '<section class="dkx-card" id="git"><h2>' . esc_html__( 'Git sync (GitHub)', 'docuknow-pro' ) . '</h2>';
+		echo '<section class="dkx-card dkx-card--sec" id="git"><h2>' . esc_html__( 'Git sync (GitHub)', 'docuknow-pro' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Keep docs in Markdown files on GitHub and pull them into DocuKnow. Folders become categories; front matter title, order, status and description are used. Pull only: nothing is written to your repository.', 'docuknow-pro' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_git" />';
 		wp_nonce_field( self::NONCE );

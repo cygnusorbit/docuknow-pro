@@ -125,6 +125,22 @@ final class Screen {
 	}
 
 	/**
+	 * One labelled field row.
+	 *
+	 * @param string $id    Field name.
+	 * @param string $label Label.
+	 * @param string $input Input HTML, already escaped.
+	 * @param string $help  Help text.
+	 */
+	private static function field( string $id, string $label, string $input, string $help = '' ): void {
+		echo '<div class="dkf-field"><span class="dkf-field__text"><label class="dkx-row__label" for="dkaip-' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
+		if ( '' !== $help ) {
+			echo '<span class="dkx-row__help">' . esc_html( $help ) . '</span>';
+		}
+		echo '</span>' . $input . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+	}
+
+	/**
 	 * A simple table.
 	 *
 	 * @param string[] $head Column titles.
@@ -156,6 +172,9 @@ final class Screen {
 		}
 		$s   = Settings::get();
 		$msg = isset( $_GET['dkaip_m'] ) ? sanitize_key( wp_unslash( $_GET['dkaip_m'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		if ( defined( 'DOCUKNOW_URL' ) ) {
+			wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
+		}
 		Ui::open( __( 'Settings', 'docuknow-ai-pro' ) );
 		echo '<div class="dkx-settings">' . Ui::nav( 'aipro' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( ! Addon::licensed() ) {
@@ -174,19 +193,18 @@ final class Screen {
 		echo Ui::stat( __( 'Emails left', 'docuknow-ai-pro' ), $st['leads'], 'tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Settings', 'docuknow-ai-pro' ) . '</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_save" />';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Settings', 'docuknow-ai-pro' ) . '</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_save" />';
 		wp_nonce_field( 'docuknow_aipro_save' );
 		echo Ui::switch_row( 'save_chats', (bool) $s['save_chats'], __( 'Save chatbot questions', 'docuknow-ai-pro' ), __( 'Keeps the question text and an anonymous conversation id, never an IP address or a name. Needed for history, analytics and the missing topic finder. Mention it in your privacy policy.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'lead_on', (bool) $s['lead_on'], __( 'Lead capture', 'docuknow-ai-pro' ), __( 'When the docs cannot answer, the chatbot offers an email form. The email and the question are stored here.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'related_on', (bool) $s['related_on'], __( 'Show related docs under each doc', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'trans_on', (bool) $s['trans_on'], __( 'Translation tools and language links', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<table class="form-table" role="presentation">';
-		echo '<tr><th scope="row"><label for="dkaip-ret">' . esc_html__( 'Keep stored questions for (days)', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-ret" type="number" min="1" max="730" name="retention" value="' . esc_attr( (string) $s['retention'] ) . '" /></td></tr>';
-		echo '<tr><th scope="row"><label for="dkaip-sup">' . esc_html__( 'Support link', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-sup" class="regular-text code" type="text" name="support_url" value="' . esc_attr( $s['support_url'] ) . '" placeholder="https://example.com/support" /><p class="description">' . esc_html__( 'Shown when the docs cannot answer. A mailto: link works too.', 'docuknow-ai-pro' ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="dkaip-not">' . esc_html__( 'Email me new leads at', 'docuknow-ai-pro' ) . '</label></th><td><input id="dkaip-not" class="regular-text" type="email" name="notify" value="' . esc_attr( $s['notify'] ) . '" /></td></tr>';
-		echo '</table><p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+		self::field( 'retention', __( 'Keep stored questions for (days)', 'docuknow-ai-pro' ), '<input id="dkaip-retention" class="dkf-input dkf-input--sm" type="number" min="1" max="730" name="retention" value="' . esc_attr( (string) $s['retention'] ) . '" />' );
+		self::field( 'support_url', __( 'Support link', 'docuknow-ai-pro' ), '<input id="dkaip-support_url" class="dkf-input" type="text" name="support_url" value="' . esc_attr( $s['support_url'] ) . '" placeholder="https://example.com/support" />', __( 'Shown when the docs cannot answer. A mailto: link works too.', 'docuknow-ai-pro' ) );
+		self::field( 'notify', __( 'Email me new leads at', 'docuknow-ai-pro' ), '<input id="dkaip-notify" class="dkf-input" type="email" name="notify" value="' . esc_attr( $s['notify'] ) . '" />' );
+		echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai-pro' ) . '</button></p></form></div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Questions the docs could not answer', 'docuknow-ai-pro' ) . '</h2>';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Questions the docs could not answer', 'docuknow-ai-pro' ) . '</h2>';
 		$rows = array();
 		foreach ( Store::unanswered( 15 ) as $r ) {
 			$rows[] = '<td>' . esc_html( $r['question'] ) . '</td><td>' . esc_html( (string) $r['n'] ) . '</td>';
@@ -194,17 +212,17 @@ final class Screen {
 		self::table( array( __( 'Question', 'docuknow-ai-pro' ), __( 'Times asked', 'docuknow-ai-pro' ) ), $rows, __( 'Nothing yet. Turn on "Save chatbot questions" to collect them.', 'docuknow-ai-pro' ) );
 		echo '</div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Missing topics', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'Groups unanswered questions and searches with no result into topics that need a doc. "Create draft" makes a draft with an outline. Nothing is published.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn" data-dkaip-topics>' . esc_html__( 'Find missing topics', 'docuknow-ai-pro' ) . '</button></p><div data-dkaip-topic-out></div></div>';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Missing topics', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'Groups unanswered questions and searches with no result into topics that need a doc. "Create draft" makes a draft with an outline. Nothing is published.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn dk-btn--outline" data-dkaip-topics>' . esc_html__( 'Find missing topics', 'docuknow-ai-pro' ) . '</button></p><div data-dkaip-topic-out></div></div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Related docs', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'The AI picks up to 3 related docs for each published doc that has none yet. Titles and short excerpts of your public docs are sent to your AI provider. Internal and private docs are left out.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn" data-dkaip-rel>' . esc_html__( 'Build related docs', 'docuknow-ai-pro' ) . '</button> <span data-dkaip-rel-out role="status"></span></p></div>';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Related docs', 'docuknow-ai-pro' ) . '</h2><p class="description">' . esc_html__( 'The AI picks up to 3 related docs for each published doc that has none yet. Titles and short excerpts of your public docs are sent to your AI provider. Internal and private docs are left out.', 'docuknow-ai-pro' ) . '</p><p><button type="button" class="dk-btn dk-btn--outline" data-dkaip-rel>' . esc_html__( 'Build related docs', 'docuknow-ai-pro' ) . '</button> <span data-dkaip-rel-out role="status"></span></p></div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Recent questions', 'docuknow-ai-pro' ) . '</h2>';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Recent questions', 'docuknow-ai-pro' ) . '</h2>';
 		$rows = array();
 		foreach ( Store::recent( 'q', 20 ) as $r ) {
 			$rows[] = '<td>' . esc_html( wp_date( 'Y-m-d H:i', strtotime( $r['created'] . ' UTC' ) ) ) . '</td><td>' . esc_html( (string) $r['question'] ) . '</td><td>' . esc_html( (int) $r['answered'] ? __( 'Answered', 'docuknow-ai-pro' ) : __( 'Not answered', 'docuknow-ai-pro' ) ) . '</td>';
 		}
 		self::table( array( __( 'When', 'docuknow-ai-pro' ), __( 'Question', 'docuknow-ai-pro' ), __( 'Result', 'docuknow-ai-pro' ) ), $rows, __( 'Nothing stored yet.', 'docuknow-ai-pro' ) );
-		echo '<h3>' . esc_html__( 'Emails left by visitors', 'docuknow-ai-pro' ) . '</h3>';
+		echo '</div><div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Emails left by visitors', 'docuknow-ai-pro' ) . '</h2>';
 		$rows = array();
 		foreach ( Store::recent( 'lead', 20 ) as $r ) {
 			$rows[] = '<td>' . esc_html( wp_date( 'Y-m-d H:i', strtotime( $r['created'] . ' UTC' ) ) ) . '</td><td>' . esc_html( (string) $r['email'] ) . '</td><td>' . esc_html( (string) $r['question'] ) . '</td>';
@@ -212,7 +230,7 @@ final class Screen {
 		self::table( array( __( 'When', 'docuknow-ai-pro' ), __( 'Email', 'docuknow-ai-pro' ), __( 'Question', 'docuknow-ai-pro' ) ), $rows, __( 'No emails yet.', 'docuknow-ai-pro' ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_reset" />';
 		wp_nonce_field( 'docuknow_aipro_reset' );
-		echo '<p><button type="submit" class="dk-btn">' . esc_html__( 'Delete all stored questions and emails', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+		echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--outline">' . esc_html__( 'Delete all stored questions and emails', 'docuknow-ai-pro' ) . '</button></p></form></div>';
 		echo '</div></div>';
 		Ui::close();
 	}

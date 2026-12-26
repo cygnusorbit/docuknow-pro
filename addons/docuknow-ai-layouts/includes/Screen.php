@@ -92,6 +92,7 @@ final class Screen {
 		}
 		wp_enqueue_script( 'docuknow-ailay', DOCUKNOW_AILAY_URL . 'assets/js/screen.js', array(), DOCUKNOW_AILAY_VERSION, true );
 		wp_enqueue_style( 'docuknow-ailay', DOCUKNOW_AILAY_URL . 'assets/css/screen.css', array(), DOCUKNOW_AILAY_VERSION );
+		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
 		wp_localize_script(
 			'docuknow-ailay',
 			'dkAiLay',
@@ -174,25 +175,25 @@ final class Screen {
 			'docs'      => __( 'Docs', 'docuknow-ai-layouts' ),
 			'kb'        => __( 'Knowledge base', 'docuknow-ai-layouts' ),
 			'changelog' => __( 'Changelog', 'docuknow-ai-layouts' ),
-			'pricing'   => __( 'Pricing', 'docuknow-ai-layouts' ),
+			'pricing'   => __( 'Price Table', 'docuknow-ai-layouts' ),
 		);
 		Ui::open( __( 'Settings', 'docuknow-ai-layouts' ) );
 		echo '<div class="dkx-settings">' . Ui::nav( 'ailay' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
 		if ( ! Addon::licensed() ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'You can try the builder, but saving a pack needs an active DocuKnow Pro license.', 'docuknow-ai-layouts' ) . '</p></div>';
 		}
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Describe the look', 'docuknow-ai-layouts' ) . '</h2>';
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Describe the look', 'docuknow-ai-layouts' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Your words go to your AI provider. The AI answer is checked against the DocuKnow layout rules before you see it. It is saved as a template pack, so you can pick it or go back at any time.', 'docuknow-ai-layouts' ) . '</p>';
-		echo '<p><label for="dkailay-module"><strong>' . esc_html__( 'Page type', 'docuknow-ai-layouts' ) . '</strong></label><br /><select id="dkailay-module">';
+		echo '<label class="dkf-field" for="dkailay-module"><span class="dkf-field__text"><strong>' . esc_html__( 'Page type', 'docuknow-ai-layouts' ) . '</strong></span><select id="dkailay-module" class="dkf-input">';
 		foreach ( array_keys( Choices::all() ) as $module ) {
 			echo '<option value="' . esc_attr( $module ) . '">' . esc_html( $labels[ $module ] ?? $module ) . '</option>';
 		}
-		echo '</select></p>';
-		echo '<p><label for="dkailay-request"><strong>' . esc_html__( 'What should it look like?', 'docuknow-ai-layouts' ) . '</strong></label><br /><textarea id="dkailay-request" class="large-text" rows="4" maxlength="600" placeholder="' . esc_attr__( 'Example: search on top, categories on the left, a calm green brand', 'docuknow-ai-layouts' ) . '"></textarea></p>';
-		echo '<p><button type="button" class="dk-btn dk-btn--primary" data-dkailay-go>' . esc_html__( 'Build layout', 'docuknow-ai-layouts' ) . '</button> <span data-dkailay-status role="status"></span></p></div>';
-		echo '<div class="dkx-card" data-dkailay-preview hidden><h2>' . esc_html__( 'Preview', 'docuknow-ai-layouts' ) . '</h2><div data-dkailay-body></div>';
-		echo '<p><label for="dkailay-name"><strong>' . esc_html__( 'Pack name', 'docuknow-ai-layouts' ) . '</strong></label><br /><input id="dkailay-name" type="text" class="regular-text" maxlength="60" /></p>';
-		echo '<p><button type="button" class="dk-btn dk-btn--primary" data-dkailay-save>' . esc_html__( 'Save as a pack', 'docuknow-ai-layouts' ) . '</button></p></div>';
+		echo '</select></label>';
+		echo '<div class="dkf-field dkf-field--stack"><label for="dkailay-request"><strong>' . esc_html__( 'What should it look like?', 'docuknow-ai-layouts' ) . '</strong></label><textarea id="dkailay-request" class="dkf-area" rows="4" maxlength="600" placeholder="' . esc_attr__( 'Example: search on top, categories on the left, a calm green brand', 'docuknow-ai-layouts' ) . '"></textarea></div>';
+		echo '<p class="dkx-card__actions dkx-card__actions--bar"><button type="button" class="dk-btn dk-btn--primary" data-dkailay-go>' . esc_html__( 'Build layout', 'docuknow-ai-layouts' ) . '</button> <span data-dkailay-status role="status"></span></p></div>';
+		echo '<div class="dkx-card dkx-card--sec" data-dkailay-preview hidden><h2>' . esc_html__( 'Preview', 'docuknow-ai-layouts' ) . '</h2><div data-dkailay-body></div>';
+		echo '<label class="dkf-field" for="dkailay-name"><span class="dkf-field__text"><strong>' . esc_html__( 'Pack name', 'docuknow-ai-layouts' ) . '</strong></span><input id="dkailay-name" type="text" class="dkf-input" maxlength="60" /></label>';
+		echo '<p class="dkx-card__actions dkx-card__actions--bar"><button type="button" class="dk-btn dk-btn--primary" data-dkailay-save>' . esc_html__( 'Save as a pack', 'docuknow-ai-layouts' ) . '</button> <span data-dkailay-saved role="status"></span></p></div>';
 		echo '</div></div>';
 		Ui::close();
 	}

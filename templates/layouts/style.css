@@ -372,7 +372,6 @@
 .dk.dk-tpl--docs-hero-cards .dk-hero__sub { color: var(--dk-color-primary-foreground); opacity: .85; }
 .dk.dk-tpl--docs-hero-cards .dk-hero .dk-search { border-color: transparent; }
 .dk.dk-tpl--docs-hero-cards .dk-region--main { position: relative; margin-top: -84px; padding: 0 24px; }
-.dk.dk-tpl--docs-hero-cards .dk-viewbar { color: var(--dk-color-primary-foreground); }
 .dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat.dk-card { border-color: transparent; border-radius: 16px; box-shadow: 0 18px 40px -22px rgba(16, 24, 40, .35); }
 .dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body { padding: 24px 24px 20px; }
 .dk.dk-tpl--docs-hero-cards .dk-catgrid > .dk-cat > .dk-card__body > .dk-cat__head { flex-direction: column; align-items: flex-start; margin: 0 0 12px; padding: 0; background: none; border: 0; }

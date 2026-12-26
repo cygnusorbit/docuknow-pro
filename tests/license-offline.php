@@ -27,7 +27,7 @@ function check( $name, $ok ) { // phpcs:ignore
 	echo ( $ok ? 'ok   ' : 'FAIL ' ) . $name . "\n";
 }
 
-$client = new KeyLion_SDK_Client( array( 'store_url' => 'https://s.test', 'product_id' => 5, 'file' => '/x/docuknow-pro/docuknow-pro.php', 'version' => '1', 'public_key' => 'k' ) );
+$client = new DocuKnowPro_KeyLion_SDK_Client( array( 'store_url' => 'https://s.test', 'product_id' => 5, 'file' => '/x/docuknow-pro/docuknow-pro.php', 'version' => '1', 'public_key' => 'k' ) );
 $opt    = 'keylion_sdk_' . md5( 'docuknow-pro/docuknow-pro.php' );
 $set    = function ( array $state ) use ( $opt ) { $GLOBALS['opts'][ $opt ] = $state; };
 

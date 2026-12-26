@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DocuKnow Pro
  * Description:       Pro features for DocuKnow: more template packs, per-module themes and layouts, internal docs, custom CSS, email report, website import and Markdown export.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  docuknow
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DOCUKNOW_PRO_VERSION', '1.0.6' );
+define( 'DOCUKNOW_PRO_VERSION', '1.0.7' );
 define( 'DOCUKNOW_PRO_FILE', __FILE__ );
 define( 'DOCUKNOW_PRO_DIR', plugin_dir_path( __FILE__ ) );
 

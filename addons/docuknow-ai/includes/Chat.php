@@ -61,7 +61,15 @@ final class Chat {
 				'sources' => __( 'From the docs:', 'docuknow-ai' ),
 			)
 		);
-		return '<div class="dkai-chat" data-dkai-chat><div class="dkai-chat__log" data-dkai-log aria-live="polite"></div><form class="dkai-chat__form" data-dkai-form><label class="screen-reader-text" for="dkai-q">' . esc_html__( 'Ask a question', 'docuknow-ai' ) . '</label><input id="dkai-q" type="text" maxlength="300" placeholder="' . esc_attr__( 'Ask a question about the docs', 'docuknow-ai' ) . '" autocomplete="off" /><button type="submit">' . esc_html__( 'Ask', 'docuknow-ai' ) . '</button></form><p class="dkai-chat__note">' . esc_html__( 'Answers are written by AI from the docs of this site. Your question is sent to an AI service.', 'docuknow-ai' ) . '</p></div>';
+		// Site colours: the core stylesheet and the same wrapper classes as the other DocuKnow outputs.
+		$look = '';
+		$attr = '';
+		if ( class_exists( '\\DocuKnow\\Core\\Assets' ) && class_exists( '\\DocuKnow\\Core\\Series' ) ) {
+			\DocuKnow\Core\Assets::enqueue();
+			$look = ' dk' . \DocuKnow\Core\Series::root_class( 'docs' );
+			$attr = ' data-dk-module="docs" data-dk-scheme="auto"';
+		}
+		return '<div class="dkai-chat' . $look . '"' . $attr . ' data-dkai-chat><div class="dkai-chat__log" data-dkai-log aria-live="polite"></div><form class="dkai-chat__form" data-dkai-form><label class="screen-reader-text" for="dkai-q">' . esc_html__( 'Ask a question', 'docuknow-ai' ) . '</label><input id="dkai-q" type="text" maxlength="300" placeholder="' . esc_attr__( 'Ask a question about the docs', 'docuknow-ai' ) . '" autocomplete="off" /><button type="submit">' . esc_html__( 'Ask', 'docuknow-ai' ) . '</button></form><p class="dkai-chat__note">' . esc_html__( 'Answers are written by AI from the docs of this site. Your question is sent to an AI service.', 'docuknow-ai' ) . '</p></div>';
 	}
 
 	/**
@@ -95,8 +103,6 @@ final class Chat {
 			'post_type'      => 'dk_doc',
 			'post_status'    => 'publish',
 			'has_password'   => false,
-			's'              => $q,
-			'posts_per_page' => 4,
 			'no_found_rows'  => true,
 		);
 		if ( Settings::get()['hide_internal'] ) {
@@ -113,7 +119,7 @@ final class Chat {
 				),
 			);
 		}
-		return get_posts( $args );
+		return Search::find( $q, $args, 4 );
 	}
 
 	/**

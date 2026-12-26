@@ -67,10 +67,10 @@ final class Keylion {
 	 */
 	public static function boot(): void {
 		$config = self::config();
-		if ( array() === $config || ! function_exists( 'keylion_sdk_register' ) ) {
+		if ( array() === $config || ! function_exists( 'docuknowpro_keylion_sdk_register' ) ) {
 			return;
 		}
-		keylion_sdk_register(
+		docuknowpro_keylion_sdk_register(
 			$config + array(
 				'file'    => DOCUKNOW_PRO_FILE,
 				'version' => DOCUKNOW_PRO_VERSION,
@@ -84,10 +84,10 @@ final class Keylion {
 	/**
 	 * The SDK client for Pro, or null when the link is off. Add-ons and the Add-ons screen use this.
 	 *
-	 * @return \KeyLion_SDK_Client|null
+	 * @return \DocuKnowPro_KeyLion_SDK_Client|null
 	 */
 	public static function client() {
-		return function_exists( 'keylion_sdk' ) ? keylion_sdk( plugin_basename( DOCUKNOW_PRO_FILE ) ) : null;
+		return function_exists( 'docuknowpro_keylion_sdk' ) ? docuknowpro_keylion_sdk( plugin_basename( DOCUKNOW_PRO_FILE ) ) : null;
 	}
 
 	/**

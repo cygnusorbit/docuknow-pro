@@ -2,3 +2,7 @@
 .dkailay-swatch{width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}
 .dkailay-outline{margin:0;padding:0;list-style:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 .dkailay-outline li{padding:2px 0}
+/* P277 preview */
+[data-dkailay-body] h3{margin:0 0 8px;font-size:14px;font-weight:600}
+[data-dkailay-body] .dkailay-swatches{margin:0 0 20px}
+[data-dkailay-body] .dkailay-outline{margin:0 0 16px;padding:12px 16px;max-height:320px;overflow:auto;border:1px solid var(--dk-color-border,#e2e8f0);border-radius:var(--dk-radius-md,8px);background:var(--dk-color-muted,#f8fafc)}

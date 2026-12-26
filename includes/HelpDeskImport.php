@@ -399,7 +399,7 @@ final class HelpDeskImport {
 	 */
 	public static function render( bool $active ): void {
 		$job = self::job();
-		echo '<section class="dkx-card" id="helpdesk"><h2>' . esc_html__( 'Import from a help desk', 'docuknow-pro' ) . '</h2>';
+		echo '<section class="dkx-card dkx-card--sec" id="helpdesk"><h2>' . esc_html__( 'Import from a help desk', 'docuknow-pro' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Move your knowledge base from Help Scout or Zendesk. Articles become docs, collections and sections become categories, and images are copied to your Media Library. Running it again updates changed articles instead of adding copies.', 'docuknow-pro' ) . '</p>';
 		if ( $job ) {
 			$left = ! empty( $job['listed'] ) && ! empty( $job['images'] ) ? ' ' . sprintf( /* translators: %d: number of docs. */ _n( 'Copying images: %d doc left.', 'Copying images: %d docs left.', count( (array) $job['images'] ), 'docuknow-pro' ), count( (array) $job['images'] ) ) : '';

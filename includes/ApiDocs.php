@@ -225,7 +225,7 @@ final class ApiDocs {
 	 * @param bool $active License active.
 	 */
 	public static function render( bool $active ): void {
-		echo '<section class="dkx-card" id="api"><h2>' . esc_html__( 'API Docs', 'docuknow-pro' ) . '</h2>';
+		echo '<section class="dkx-card dkx-card--sec" id="api"><h2>' . esc_html__( 'API Docs', 'docuknow-pro' ) . '</h2>';
 		echo '<p class="description">' . esc_html__( 'Turn an OpenAPI 3.x, Swagger 2.0 or Postman collection into one doc per endpoint, with parameters, request body, responses and a curl example. Import it again or press Sync to update changed endpoints.', 'docuknow-pro' ) . '</p>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_api" /><input type="hidden" name="do" value="import" />';
 		wp_nonce_field( self::NONCE );

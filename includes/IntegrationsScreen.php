@@ -24,7 +24,20 @@ final class IntegrationsScreen {
 		if ( is_admin() ) {
 			add_action( 'admin_menu', array( self::class, 'menu' ), 41 );
 			add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ) );
+			add_action( 'admin_enqueue_scripts', array( self::class, 'styles' ) );
 		}
+	}
+
+	/**
+	 * Card and field styles from core.
+	 *
+	 * @param string $hook Admin page.
+	 */
+	public static function styles( $hook ): void {
+		if ( 'docuknow_page_' . self::SLUG !== $hook || ! defined( 'DOCUKNOW_URL' ) ) {
+			return;
+		}
+		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
 	}
 
 	/**
@@ -67,9 +80,9 @@ final class IntegrationsScreen {
 		if ( ! $active ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use these tools.', 'docuknow-pro' ) . '</p></div>';
 		}
-		echo '<nav class="dkp-jump" aria-label="' . esc_attr__( 'Integrations', 'docuknow-pro' ) . '" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px">';
+		echo '<nav class="dkp-jump" aria-label="' . esc_attr__( 'Integrations', 'docuknow-pro' ) . '" style="display:flex;flex-wrap:wrap;gap:8px;margin:0">';
 		foreach ( array( 'api' => __( 'API Docs', 'docuknow-pro' ), 'git' => __( 'Git sync', 'docuknow-pro' ), 'helpdesk' => __( 'Help desk import', 'docuknow-pro' ), 'instant' => __( 'Instant Answer', 'docuknow-pro' ) ) as $id => $label ) {
-			echo '<a class="button" href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a>';
+			echo '<a class="dk-btn dk-btn--outline" href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';
 		ApiDocs::render( $active );
