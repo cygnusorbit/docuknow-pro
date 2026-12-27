@@ -56,6 +56,7 @@ final class Chat {
 			'dkAiChat',
 			array(
 				'url'     => esc_url_raw( rest_url( 'docuknow-ai/v1/ask' ) ),
+				'who'     => get_current_user_id(),
 				'working' => __( 'Looking in the docs...', 'docuknow-ai' ),
 				'error'   => __( 'Something went wrong. Please try again.', 'docuknow-ai' ),
 				'sources' => __( 'From the docs:', 'docuknow-ai' ),

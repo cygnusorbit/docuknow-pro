@@ -46,6 +46,10 @@ final class Addon {
 	 * Start the add-on.
 	 */
 	public static function init(): void {
+		// P347: without DocuKnow Pro this add-on stays silent.
+		if ( ! class_exists( '\DocuKnowPro\License' ) ) {
+			return;
+		}
 		Api::init();
 		Screen::init();
 	}

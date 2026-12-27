@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,13 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.9 =
+* Needs DocuKnow 1.0.20.
+* Changed: Pro series and packs are offered only with an active license.
+* New: the Add-ons screen shows an Installed button, "Active" in green and "Update Available" in orange.
+* DocuKnow AI 0.2.4: a visitor's chat is kept while they move between pages.
+* DocuKnow AI 0.2.4, AI Pro 0.1.3, AI Layouts 0.1.2, Recorder 0.1.2 and Products 0.1.1: nothing is shown or run while DocuKnow Pro is not active.
 
 = 1.0.8 =
 * Changed: Integrations sections are tabs.

@@ -18,6 +18,22 @@
 		return id;
 	}
 
+	// The conversation stays in this tab only (sessionStorage), so it follows the visitor
+	// from page to page and is gone when the tab is closed. Nothing extra goes to the server.
+	var KEEP = 20;
+	var storeKey = 'dkaiChat:' + cfg.url + ':' + ( cfg.who || '0' );
+
+	function history() {
+		try {
+			var list = JSON.parse( window.sessionStorage.getItem( storeKey ) || '[]' );
+			return Array.isArray( list ) ? list : [];
+		} catch ( e ) { return []; }
+	}
+
+	function keep( list ) {
+		try { window.sessionStorage.setItem( storeKey, JSON.stringify( list.slice( -KEEP ) ) ); } catch ( e ) {}
+	}
+
 	function bubble( log, cls, text ) {
 		var p = document.createElement( 'p' );
 		p.className = 'dkai-msg ' + cls;
@@ -27,7 +43,7 @@
 		return p;
 	}
 
-	function handoff( bot, h, question ) {
+	function handoff( bot, h, question, turnId ) {
 		var wrap = document.createElement( 'span' );
 		wrap.className = 'dkai-handoff';
 		if ( h.message ) {
@@ -54,6 +70,7 @@
 					.then( function ( r ) { return r.json().then( function ( d ) { return { ok: r.ok, d: d }; } ); } )
 					.then( function ( res ) {
 						f.textContent = res.ok ? ( h.lead.thanks || 'Thank you.' ) : ( res.d && res.d.message ? res.d.message : cfg.error );
+						if ( res.ok ) { leadSent( turnId, f.textContent ); }
 					} )
 					.catch( function () { f.textContent = cfg.error; } );
 			} );
@@ -62,10 +79,45 @@
 		bot.appendChild( wrap );
 	}
 
+	// After the email is sent, the stored turn shows the thank-you line instead of the form.
+	function leadSent( turnId, thanks ) {
+		keep( history().map( function ( turn ) {
+			if ( turn && turn.id === turnId && turn.d && turn.d.handoff ) {
+				turn.d.handoff.lead = null;
+				turn.d.handoff.message = thanks;
+			}
+			return turn;
+		} ) );
+	}
+
+	function answer( node, data, question, turnId ) {
+		node.textContent = data.answer;
+		if ( data.sources && data.sources.length ) {
+			var s = document.createElement( 'span' );
+			s.className = 'dkai-src';
+			s.appendChild( document.createTextNode( cfg.sources + ' ' ) );
+			data.sources.forEach( function ( src, i ) {
+				var a = document.createElement( 'a' );
+				a.href = src.url; a.textContent = src.title;
+				if ( i ) { s.appendChild( document.createTextNode( ', ' ) ); }
+				s.appendChild( a );
+			} );
+			node.appendChild( document.createElement( 'br' ) );
+			node.appendChild( s );
+		}
+		if ( data.handoff ) { handoff( node, data.handoff, question, turnId ); }
+	}
+
 	Array.prototype.forEach.call( boxes, function ( box ) {
 		var log = box.querySelector( '[data-dkai-log]' );
 		var form = box.querySelector( '[data-dkai-form]' );
 		var input = form.querySelector( 'input' );
+		history().forEach( function ( turn ) {
+			if ( ! turn || ! turn.q || ! turn.d ) { return; }
+			bubble( log, 'dkai-msg--me', turn.q );
+			answer( bubble( log, 'dkai-msg--bot', '' ), turn.d, turn.q, turn.id );
+			log.scrollTop = log.scrollHeight;
+		} );
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
 			var q = input.value.replace( /\s+/g, ' ' ).trim();
@@ -77,21 +129,9 @@
 				.then( function ( r ) { return r.json().then( function ( d ) { return { ok: r.ok, d: d }; } ); } )
 				.then( function ( res ) {
 					if ( ! res.ok ) { wait.textContent = res.d && res.d.message ? res.d.message : cfg.error; return; }
-					wait.textContent = res.d.answer;
-					if ( res.d.sources && res.d.sources.length ) {
-						var s = document.createElement( 'span' );
-						s.className = 'dkai-src';
-						s.appendChild( document.createTextNode( cfg.sources + ' ' ) );
-						res.d.sources.forEach( function ( src, i ) {
-							var a = document.createElement( 'a' );
-							a.href = src.url; a.textContent = src.title;
-							if ( i ) { s.appendChild( document.createTextNode( ', ' ) ); }
-							s.appendChild( a );
-						} );
-						wait.appendChild( document.createElement( 'br' ) );
-						wait.appendChild( s );
-					}
-					if ( res.d.handoff ) { handoff( wait, res.d.handoff, q ); }
+					var turnId = Date.now().toString( 36 ) + Math.random().toString( 36 ).slice( 2, 7 );
+					keep( history().concat( { id: turnId, q: q, d: res.d } ) );
+					answer( wait, res.d, q, turnId );
 				} )
 				.catch( function () { wait.textContent = cfg.error; } );
 		} );

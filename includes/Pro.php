@@ -76,6 +76,9 @@ final class Pro {
 	 * Add the Pro template packs.
 	 */
 	public static function register_packs(): void {
+		if ( ! License::is_active() ) {
+			return;
+		}
 		\DocuKnow\Core\Packs::register_tree( DOCUKNOW_PRO_DIR . 'templates/pro', 'pro' );
 		UserPacks::register();
 	}
@@ -84,6 +87,9 @@ final class Pro {
 	 * Four extra ready-made layouts per module for the Templates page.
 	 */
 	public static function register_templates(): void {
+		if ( ! License::is_active() ) {
+			return;
+		}
 		\DocuKnow\Core\Layout\Library::register_tree( DOCUKNOW_PRO_DIR . 'templates/layouts', plugins_url( 'templates/layouts', DOCUKNOW_PRO_DIR . 'docuknow-pro.php' ), 'pro' );
 	}
 

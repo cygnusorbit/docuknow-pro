@@ -52,6 +52,10 @@ final class Addon {
 	 * Start the add-on.
 	 */
 	public static function init(): void {
+		// P347: without DocuKnow Pro this add-on stays silent.
+		if ( ! class_exists( '\DocuKnowPro\License' ) ) {
+			return;
+		}
 		if ( ! self::ready() ) {
 			add_action( 'admin_notices', array( self::class, 'notice' ) );
 			return;
@@ -64,8 +68,9 @@ final class Addon {
 	 * Tell the owner what is missing.
 	 */
 	public static function notice(): void {
-		if ( current_user_can( 'activate_plugins' ) ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'DocuKnow AI Layouts needs the DocuKnow AI add-on and DocuKnow Pro. Please install and activate them.', 'docuknow-ai-layouts' ) . '</p></div>';
+		// P343: nothing to say while DocuKnow Pro is off.
+		if ( class_exists( '\\DocuKnowPro\\UserPacks' ) && current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'DocuKnow AI Layouts needs the DocuKnow AI add-on. Please install and activate it.', 'docuknow-ai-layouts' ) . '</p></div>';
 		}
 	}
 }

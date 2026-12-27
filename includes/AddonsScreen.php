@@ -108,9 +108,11 @@ final class AddonsScreen {
 		foreach ( $list as $addon ) {
 			$state = Addons::state( $addon, $installed );
 			$have  = isset( $installed[ $addon['slug'] ] ) ? $installed[ $addon['slug'] ]['version'] : '';
-			echo '<tr><td>' . esc_html( '' !== $addon['name'] ? $addon['name'] : $addon['slug'] ) . '</td><td>' . esc_html( $addon['version'] ) . '</td><td>' . esc_html( self::label( $state, $have ) ) . '</td><td>';
+			echo '<tr><td>' . esc_html( '' !== $addon['name'] ? $addon['name'] : $addon['slug'] ) . '</td><td>' . esc_html( $addon['version'] ) . '</td><td>' . wp_kses_post( self::label( $state, $have ) ) . '</td><td>';
 			if ( 'active' !== $state ) {
 				self::action_button( 'activate' === self::verb( $state ) ? 'activate' : 'install', self::button_text( $state ), $addon );
+			} else {
+				echo '<button type="button" class="button" disabled>' . esc_html__( 'Installed', 'docuknow-pro' ) . '</button>';
 			}
 			echo '</td></tr>';
 		}
@@ -129,7 +131,7 @@ final class AddonsScreen {
 	}
 
 	/**
-	 * Column text.
+	 * Column text as safe HTML: "Active" is green, "Update Available" is orange.
 	 *
 	 * @param string $state Add-on state.
 	 * @param string $have  Installed version.
@@ -137,17 +139,28 @@ final class AddonsScreen {
 	private static function label( string $state, string $have ): string {
 		switch ( $state ) {
 			case 'missing':
-				return __( 'Not installed', 'docuknow-pro' );
+				return esc_html__( 'Not installed', 'docuknow-pro' );
 			case 'update':
-				/* translators: %s: installed version. */
-				return sprintf( __( 'Version %s, update available', 'docuknow-pro' ), $have );
+				$status = self::badge( __( 'Update Available', 'docuknow-pro' ), '#d35400' );
+				break;
 			case 'inactive':
-				/* translators: %s: installed version. */
-				return sprintf( __( 'Version %s, not active', 'docuknow-pro' ), $have );
+				$status = esc_html__( 'Not active', 'docuknow-pro' );
+				break;
 			default:
-				/* translators: %s: installed version. */
-				return sprintf( __( 'Version %s, active', 'docuknow-pro' ), $have );
+				$status = self::badge( __( 'Active', 'docuknow-pro' ), '#008a20' );
 		}
+		/* translators: 1: installed version, 2: status. */
+		return sprintf( esc_html__( 'Version %1$s, %2$s', 'docuknow-pro' ), esc_html( $have ), $status );
+	}
+
+	/**
+	 * A coloured status word.
+	 *
+	 * @param string $word   Status.
+	 * @param string $colour Hex colour.
+	 */
+	private static function badge( string $word, string $colour ): string {
+		return '<span style="color:' . esc_attr( $colour ) . ';font-weight:600">' . esc_html( $word ) . '</span>';
 	}
 
 	/**
