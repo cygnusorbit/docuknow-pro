@@ -243,7 +243,7 @@ final class Addons {
 				self::flash( is_wp_error( $on ) ? 'error' : 'success', is_wp_error( $on ) ? $on->get_error_message() : __( 'Add-on activated.', 'docuknow-pro' ) );
 			}
 		}
-		wp_safe_redirect( admin_url( 'admin.php?page=' . Tools::SLUG ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . AddonsScreen::SLUG ) );
 		exit;
 	}
 }

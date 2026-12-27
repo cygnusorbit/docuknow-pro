@@ -76,7 +76,7 @@ final class Keylion {
 				'version' => DOCUKNOW_PRO_VERSION,
 				'name'    => 'DocuKnow Pro',
 				'menu'    => 'options-general.php',
-				'return_url' => admin_url( 'admin.php?page=docuknow-pro' ),
+				'return_url' => admin_url( 'admin.php?page=docuknow-license' ),
 			)
 		);
 	}

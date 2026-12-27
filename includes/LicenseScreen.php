@@ -1,6 +1,6 @@
 <?php
 /**
- * License card for the Pro tools screen in DocuKnow Settings: shows the key status and activates or
+ * License screen, its own tab in DocuKnow Settings: shows the key status and activates or
  * deactivates this site through the KeyLion SDK (the SDK does the work, this file only draws the card).
  *
  * @package DocuKnowPro
@@ -12,10 +12,78 @@ defined( 'ABSPATH' ) || exit;
 
 final class LicenseScreen {
 
+	public const SLUG = 'docuknow-license';
+
+	/**
+	 * Hooks.
+	 */
+	public static function init(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		add_action( 'admin_menu', array( self::class, 'menu' ), 44 );
+		// Late, so the tab stays at the bottom of the list.
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ), 99 );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) );
+	}
+
+	/**
+	 * Menu entry.
+	 */
+	public static function menu(): void {
+		add_submenu_page( 'docuknow', __( 'License', 'docuknow-pro' ), __( 'License', 'docuknow-pro' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Settings tab.
+	 *
+	 * @param array $tabs Tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$tabs            = (array) $tabs;
+		$tabs['license'] = array( __( 'License', 'docuknow-pro' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		return $tabs;
+	}
+
+	/**
+	 * Keep the screen out of the sidebar.
+	 *
+	 * @param array $slugs Page slugs.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
+	}
+
+	/**
+	 * Print the screen.
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( class_exists( '\\DocuKnow\\Core\\Assets' ) ) {
+			\DocuKnow\Core\Assets::enqueue();
+		}
+		$ui = class_exists( '\\DocuKnow\\Core\\Admin\\Ui' );
+		if ( $ui ) {
+			\DocuKnow\Core\Admin\Ui::open( __( 'Settings', 'docuknow' ) );
+			echo '<div class="dkx-settings">' . \DocuKnow\Core\Admin\Ui::nav( 'license' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
+			self::card();
+			echo '</div></div>';
+			\DocuKnow\Core\Admin\Ui::close();
+		} else {
+			echo '<div class="wrap dk-admin">';
+			self::card();
+			echo '</div>';
+		}
+	}
+
 	/**
 	 * Print the card.
 	 */
-	public static function render(): void {
+	private static function card(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}

@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,12 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.8 =
+* Changed: Integrations sections are tabs.
+* Changed: Add-ons, License, My template packs, Web import, Import images and Markdown export have their own tabs.
+* DocuKnow AI 0.2.3: AI chatbot settings are on Chatbot Settings (with DocuKnow 1.0.19), with a link to set up the API.
+* DocuKnow AI Pro 0.1.2: chatbot questions and lead settings are on Chatbot Settings (with DocuKnow 1.0.19).
 
 = 1.0.7 =
 * Improved: tidier Integrations screen.

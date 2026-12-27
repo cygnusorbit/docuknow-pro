@@ -1,6 +1,6 @@
 <?php
 /**
- * Pro tools page: settings, website import (importer framework + generic scraper) and Markdown export.
+ * Pro tools page (settings), plus the handlers for website import, image copy and Markdown export.
  *
  * @package DocuKnowPro
  */
@@ -118,7 +118,7 @@ final class Tools {
 		}
 		check_admin_referer( 'docuknow_pro_import' );
 		if ( empty( $_POST['confirm'] ) ) {
-			wp_safe_redirect( add_query_arg( 'dkp_msg', 'noconfirm', admin_url( 'admin.php?page=' . self::SLUG ) ) );
+			wp_safe_redirect( add_query_arg( 'dkp_msg', 'noconfirm', admin_url( 'admin.php?page=' . ImportExportScreens::WEB ) ) );
 			exit;
 		}
 		$raw   = isset( $_POST['urls'] ) ? sanitize_textarea_field( wp_unslash( $_POST['urls'] ) ) : '';
@@ -168,7 +168,7 @@ final class Tools {
 				++$failed;
 			}
 		}
-		wp_safe_redirect( add_query_arg( array( 'dkp_msg' => 'imported', 'dkp_n' => $made, 'dkp_blocked' => $blocked, 'dkp_failed' => $failed ), admin_url( 'admin.php?page=' . self::SLUG ) ) );
+		wp_safe_redirect( add_query_arg( array( 'dkp_msg' => 'imported', 'dkp_n' => $made, 'dkp_blocked' => $blocked, 'dkp_failed' => $failed ), admin_url( 'admin.php?page=' . ImportExportScreens::WEB ) ) );
 		exit;
 	}
 
@@ -181,7 +181,7 @@ final class Tools {
 		}
 		check_admin_referer( 'docuknow_pro_localize' );
 		$r = Images::localize_all();
-		wp_safe_redirect( add_query_arg( array( 'dkp_msg' => 'localized', 'dkp_n' => $r['done'], 'dkp_failed' => $r['failed'] ), admin_url( 'admin.php?page=' . self::SLUG ) ) );
+		wp_safe_redirect( add_query_arg( array( 'dkp_msg' => 'localized', 'dkp_n' => $r['done'], 'dkp_failed' => $r['failed'] ), admin_url( 'admin.php?page=' . ImportExportScreens::IMAGES ) ) );
 		exit;
 	}
 
@@ -194,7 +194,7 @@ final class Tools {
 		}
 		check_admin_referer( 'docuknow_pro_markdown' );
 		if ( ! class_exists( '\ZipArchive' ) ) {
-			wp_safe_redirect( add_query_arg( 'dkp_msg', 'nozip', admin_url( 'admin.php?page=' . self::SLUG ) ) );
+			wp_safe_redirect( add_query_arg( 'dkp_msg', 'nozip', admin_url( 'admin.php?page=' . ImportExportScreens::MARKDOWN ) ) );
 			exit;
 		}
 		$tmp = wp_tempnam( 'docuknow-md' );
@@ -261,35 +261,14 @@ final class Tools {
 			echo '<div class="wrap dk-admin"><h1>' . esc_html__( 'DocuKnow Pro tools', 'docuknow-pro' ) . '</h1>';
 		}
 		if ( ! $active ) {
-			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use these tools.', 'docuknow-pro' ) . '</p></div>';
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use these tools.', 'docuknow-pro' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=' . LicenseScreen::SLUG ) ) . '">' . esc_html__( 'Open License', 'docuknow-pro' ) . '</a></p></div>';
 		}
-		LicenseScreen::render();
-		AddonsScreen::render();
-		UserPacks::render();
+		// LicenseScreen has its own tab.
+		// AddonsScreen has its own tab.
+		// UserPacks has its own tab.
 		Access::render();
-		if ( 'imported' === $msg ) {
-			$blocked = isset( $_GET['dkp_blocked'] ) ? absint( wp_unslash( $_GET['dkp_blocked'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only message.
-			$failed  = isset( $_GET['dkp_failed'] ) ? absint( wp_unslash( $_GET['dkp_failed'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			/* translators: %d: number of docs. */
-			$text = sprintf( _n( '%d draft doc created.', '%d draft documentations created.', $n, 'docuknow-pro' ), $n );
-			if ( $blocked ) {
-				/* translators: %d: number of addresses. */
-				$text .= ' ' . sprintf( _n( '%d address was skipped because the site\'s robots.txt does not allow it.', '%d addresses were skipped because the site\'s robots.txt does not allow it.', $blocked, 'docuknow-pro' ), $blocked );
-			}
-			if ( $failed ) {
-				/* translators: %d: number of addresses. */
-				$text .= ' ' . sprintf( _n( '%d address could not be read (no page, no text, or the page needs JavaScript to show its text). Try the content selector.', '%d addresses could not be read (no page, no text, or the page needs JavaScript to show its text). Try the content selector.', $failed, 'docuknow-pro' ), $failed );
-			}
-			echo '<div class="notice ' . ( $n ? 'notice-success' : 'notice-warning' ) . '"><p>' . esc_html( $text ) . '</p></div>';
-		} elseif ( 'localized' === $msg ) {
-			/* translators: 1: images copied, 2: images that failed. */
-			echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( '%1$d images copied to the Media Library, %2$d could not be copied.', 'docuknow-pro' ), $n, isset( $_GET['dkp_failed'] ) ? absint( wp_unslash( $_GET['dkp_failed'] ) ) : 0 ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		} elseif ( 'access' === $msg ) {
+		if ( 'access' === $msg ) {
 			echo '<div class="notice notice-success"><p>' . esc_html__( 'Access saved.', 'docuknow-pro' ) . '</p></div>';
-		} elseif ( 'noconfirm' === $msg ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Nothing was imported. Switch on "I own this content or have permission to copy it" first.', 'docuknow-pro' ) . '</p></div>';
-		} elseif ( 'nozip' === $msg ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'This server has no zip support.', 'docuknow-pro' ) . '</p></div>';
 		}
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( 'Email report and custom CSS', 'docuknow-pro' ) . '</h2><form method="post" action="options.php">';
@@ -301,30 +280,7 @@ final class Tools {
 		submit_button();
 		echo '</form></div>';
 
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Import from a website', 'docuknow-pro' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'One address per line, up to 20. Each page becomes a draft doc. Only import content you have the right to copy.', 'docuknow-pro' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_import" />';
-		wp_nonce_field( 'docuknow_pro_import' );
-		echo '<p><select name="importer">';
-		foreach ( self::importers() as $id => $imp ) {
-			echo '<option value="' . esc_attr( (string) $id ) . '">' . esc_html( (string) ( $imp['label'] ?? $id ) ) . '</option>';
-		}
-		echo '</select></p><p><textarea class="large-text code" rows="5" name="urls" placeholder="https://example.com/docs/page"></textarea></p>';
-		echo '<p><label>' . esc_html__( 'Content selector (optional)', 'docuknow-pro' ) . '<br /><input type="text" class="regular-text code" name="selector" placeholder="#content or .article-body" autocomplete="off" /></label><br /><span class="description">' . esc_html__( 'Leave empty to find the article automatically. Use it only when the guess picks the wrong part of the page.', 'docuknow-pro' ) . '</span></p>';
-		echo '<label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="confirm" value="1" /> <span class="dk-switch-row__label">' . esc_html__( 'I own this content or have permission to copy it', 'docuknow-pro' ) . '</span></label>';
-		echo '<p><button type="submit" class="button button-primary"' . disabled( ! $active, true, false ) . '>' . esc_html__( 'Import', 'docuknow-pro' ) . '</button></p></form></div>';
-
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Images of imported docs', 'docuknow-pro' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'New imports copy their images into your Media Library automatically. Use this for docs imported earlier that still load images from the original site.', 'docuknow-pro' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_localize" />';
-		wp_nonce_field( 'docuknow_pro_localize' );
-		echo '<p><button type="submit" class="button" id="dkp-localize"' . disabled( ! $active, true, false ) . '>' . esc_html__( 'Copy images to Media Library', 'docuknow-pro' ) . '</button></p></form></div>';
-
-		echo '<div class="dkx-card"><h2>' . esc_html__( 'Markdown export', 'docuknow-pro' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'Download all documentations as Markdown files with front matter, ready to commit to a Git repository. To pull Markdown from GitHub into docs, use Settings, Integrations, Git sync.', 'docuknow-pro' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_pro_markdown" />';
-		wp_nonce_field( 'docuknow_pro_markdown' );
-		echo '<p><button type="submit" class="button"' . disabled( ! $active, true, false ) . '>' . esc_html__( 'Download Markdown zip', 'docuknow-pro' ) . '</button></p></form></div></div>';
+		echo '</div>';
 		if ( $ui ) {
 			echo '</div>';
 			\DocuKnow\Core\Admin\Ui::close();

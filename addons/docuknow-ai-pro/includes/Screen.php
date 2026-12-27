@@ -26,6 +26,8 @@ final class Screen {
 		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-aipro-tab
 		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ), 11 );
 		add_action( 'admin_post_docuknow_aipro_save', array( self::class, 'save' ) );
+		add_action( 'admin_post_docuknow_aipro_chat_save', array( self::class, 'chat_save' ) );
+		add_action( 'docuknow_chatbot_settings', array( self::class, 'chat_card' ), 20 );
 		add_action( 'admin_post_docuknow_aipro_reset', array( self::class, 'reset' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
@@ -164,6 +166,53 @@ final class Screen {
 	}
 
 	/**
+	 * Whether core shows chatbot settings on its own screen.
+	 */
+	private static function on_chatbot_screen(): bool {
+		return defined( '\\DocuKnow\\Modules\\Chatbot\\Settings::HOOK' );
+	}
+
+	/**
+	 * Chatbot switches and fields.
+	 *
+	 * @param array $s Settings.
+	 */
+	private static function chat_rows( array $s ): void {
+		echo Ui::switch_row( 'save_chats', (bool) $s['save_chats'], __( 'Save chatbot questions', 'docuknow-ai-pro' ), __( 'Keeps the question text and an anonymous conversation id, never an IP address or a name. Needed for history, analytics and the missing topic finder. Mention it in your privacy policy.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'lead_on', (bool) $s['lead_on'], __( 'Lead capture', 'docuknow-ai-pro' ), __( 'When the docs cannot answer, the chatbot offers an email form. The email and the question are stored here.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		self::field( 'retention', __( 'Keep stored questions for (days)', 'docuknow-ai-pro' ), '<input id="dkaip-retention" class="dkf-input dkf-input--sm" type="number" min="1" max="730" name="retention" value="' . esc_attr( (string) $s['retention'] ) . '" />' );
+		self::field( 'support_url', __( 'Support link', 'docuknow-ai-pro' ), '<input id="dkaip-support_url" class="dkf-input" type="text" name="support_url" value="' . esc_attr( $s['support_url'] ) . '" placeholder="https://example.com/support" />', __( 'Shown when the docs cannot answer. A mailto: link works too.', 'docuknow-ai-pro' ) );
+		self::field( 'notify', __( 'Email me new leads at', 'docuknow-ai-pro' ), '<input id="dkaip-notify" class="dkf-input" type="email" name="notify" value="' . esc_attr( $s['notify'] ) . '" />' );
+	}
+
+	/**
+	 * Card on the Chatbot Settings screen.
+	 */
+	public static function chat_card(): void {
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'AI chatbot questions and leads', 'docuknow-ai-pro' ) . ' <span class="dkx-pro">' . esc_html__( 'Pro', 'docuknow-ai-pro' ) . '</span></h2>';
+		if ( ! Addon::licensed() ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use AI Pro.', 'docuknow-ai-pro' ) . '</p></div>';
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_chat_save" />';
+		wp_nonce_field( 'docuknow_aipro_chat_save' );
+		self::chat_rows( Settings::get() );
+		echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai-pro' ) . '</button></p></form></div>';
+	}
+
+	/**
+	 * Save the chatbot settings only.
+	 */
+	public static function chat_save(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow-ai-pro' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_aipro_chat_save' );
+		Settings::save_chat( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is sanitized in Settings::save_chat().
+		wp_safe_redirect( add_query_arg( array( 'page' => 'docuknow-chatbot', 'saved' => 1 ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
 	 * Draw the screen.
 	 */
 	public static function render(): void {
@@ -195,13 +244,13 @@ final class Screen {
 
 		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Settings', 'docuknow-ai-pro' ) . '</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_aipro_save" />';
 		wp_nonce_field( 'docuknow_aipro_save' );
-		echo Ui::switch_row( 'save_chats', (bool) $s['save_chats'], __( 'Save chatbot questions', 'docuknow-ai-pro' ), __( 'Keeps the question text and an anonymous conversation id, never an IP address or a name. Needed for history, analytics and the missing topic finder. Mention it in your privacy policy.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'lead_on', (bool) $s['lead_on'], __( 'Lead capture', 'docuknow-ai-pro' ), __( 'When the docs cannot answer, the chatbot offers an email form. The email and the question are stored here.', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( self::on_chatbot_screen() ) {
+			echo '<input type="hidden" name="keep_chat" value="1" /><p class="description"><a href="' . esc_url( admin_url( 'admin.php?page=docuknow-chatbot' ) ) . '">' . esc_html__( 'Chatbot questions and lead capture are under Chatbot Settings.', 'docuknow-ai-pro' ) . '</a></p>';
+		} else {
+			self::chat_rows( $s );
+		}
 		echo Ui::switch_row( 'related_on', (bool) $s['related_on'], __( 'Show related docs under each doc', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo Ui::switch_row( 'trans_on', (bool) $s['trans_on'], __( 'Translation tools and language links', 'docuknow-ai-pro' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		self::field( 'retention', __( 'Keep stored questions for (days)', 'docuknow-ai-pro' ), '<input id="dkaip-retention" class="dkf-input dkf-input--sm" type="number" min="1" max="730" name="retention" value="' . esc_attr( (string) $s['retention'] ) . '" />' );
-		self::field( 'support_url', __( 'Support link', 'docuknow-ai-pro' ), '<input id="dkaip-support_url" class="dkf-input" type="text" name="support_url" value="' . esc_attr( $s['support_url'] ) . '" placeholder="https://example.com/support" />', __( 'Shown when the docs cannot answer. A mailto: link works too.', 'docuknow-ai-pro' ) );
-		self::field( 'notify', __( 'Email me new leads at', 'docuknow-ai-pro' ), '<input id="dkaip-notify" class="dkf-input" type="email" name="notify" value="' . esc_attr( $s['notify'] ) . '" />' );
 		echo '<p class="dkx-card__actions"><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai-pro' ) . '</button></p></form></div>';
 
 		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'Questions the docs could not answer', 'docuknow-ai-pro' ) . '</h2>';

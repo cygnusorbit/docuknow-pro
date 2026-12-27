@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DocuKnow AI
  * Description:       AI tools for DocuKnow with your own key: writer and summarizer in the doc editor, category suggestions for imported docs, and a chatbot that answers from your docs.
- * Version:           0.2.2
+ * Version:           0.2.3
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  docuknow
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DOCUKNOW_AI_VERSION', '0.2.2' );
+define( 'DOCUKNOW_AI_VERSION', '0.2.3' );
 define( 'DOCUKNOW_AI_FILE', __FILE__ );
 define( 'DOCUKNOW_AI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DOCUKNOW_AI_URL', plugin_dir_url( __FILE__ ) );

@@ -26,6 +26,8 @@ final class Screen {
 		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) ); // @dk-ai-tab
 		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ) );
 		add_action( 'admin_post_docuknow_ai_save', array( self::class, 'save' ) );
+		add_action( 'admin_post_docuknow_ai_chat_save', array( self::class, 'chat_save' ) );
+		add_action( 'docuknow_chatbot_settings', array( self::class, 'chat_card' ), 10 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 	}
 
@@ -118,6 +120,63 @@ final class Screen {
 	}
 
 	/**
+	 * Whether core shows chatbot settings on its own screen.
+	 */
+	private static function on_chatbot_screen(): bool {
+		return defined( '\\DocuKnow\\Modules\\Chatbot\\Settings::HOOK' );
+	}
+
+	/**
+	 * The two chatbot switches.
+	 *
+	 * @param array $s Settings.
+	 */
+	private static function chat_rows( array $s ): void {
+		echo Ui::switch_row( 'chat_on', (bool) $s['chat_on'], __( 'Turn the AI chatbot on', 'docuknow-ai' ), __( 'Show the chatbot where you place the shortcode [docuknow_chat]. Visitor questions and matching doc excerpts are sent to your AI provider.', 'docuknow-ai' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo Ui::switch_row( 'hide_internal', (bool) $s['hide_internal'], __( 'Keep internal docs out of chatbot answers', 'docuknow-ai' ), __( 'Docs marked internal (Pro) are not used by the chatbot. Drafts, private and password docs are never used.', 'docuknow-ai' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Say whether the AI provider is set up, with a link to the setup screen.
+	 *
+	 * @param array $s Settings.
+	 */
+	private static function api_notice( array $s ): void {
+		$url   = admin_url( 'admin.php?page=' . self::SLUG );
+		$local = 'openai' === $s['provider'] && in_array( wp_parse_url( $s['base_url'], PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true );
+		if ( 'mock' !== $s['provider'] && ( Settings::has_key() || $local ) ) {
+			echo '<p class="description">' . esc_html__( 'Uses the AI provider set up under AI Settings.', 'docuknow-ai' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Change provider or API key', 'docuknow-ai' ) . '</a></p>';
+			return;
+		}
+		echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The AI chatbot needs an AI provider and an API key before it can give AI answers.', 'docuknow-ai' ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Set up the API', 'docuknow-ai' ) . '</a></p></div>';
+	}
+
+	/**
+	 * Card on the Chatbot Settings screen.
+	 */
+	public static function chat_card(): void {
+		echo '<div class="dkx-card dkx-card--sec"><h2>' . esc_html__( 'AI chatbot', 'docuknow-ai' ) . ' <span class="dkx-pro">' . esc_html__( 'Pro', 'docuknow-ai' ) . '</span></h2>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="docuknow_ai_chat_save" />';
+		wp_nonce_field( 'docuknow_ai_chat_save' );
+		self::api_notice( Settings::get() );
+		self::chat_rows( Settings::get() );
+		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai' ) . '</button></p></form></div>';
+	}
+
+	/**
+	 * Save the chatbot switches only.
+	 */
+	public static function chat_save(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'docuknow-ai' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'docuknow_ai_chat_save' );
+		Settings::save_chat( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- switches are read as on or off only.
+		wp_safe_redirect( add_query_arg( array( 'page' => 'docuknow-chatbot', 'saved' => 1 ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
 	 * Draw the screen.
 	 */
 	public static function render(): void {
@@ -154,8 +213,11 @@ final class Screen {
 		echo '</td></tr>';
 		echo '<tr><th scope="row"><label for="dkai-cap">' . esc_html__( 'Monthly request limit', 'docuknow-ai' ) . '</label></th><td><input id="dkai-cap" type="number" min="0" max="100000" name="cap" value="' . esc_attr( (string) $s['cap'] ) . '" /><p class="description">' . esc_html__( 'Stops AI calls for the month when reached. 0 means no limit. This counts requests, not money.', 'docuknow-ai' ) . '</p><p class="description"><strong>' . esc_html__( 'About cost:', 'docuknow-ai' ) . '</strong> ' . esc_html__( 'Every chatbot question, writing task and category suggestion is one paid request to your AI provider, billed to your own account, not by DocuKnow. Longer docs and longer answers cost more. Set a spending limit in your provider account as well.', 'docuknow-ai' ) . '</p></td></tr>';
 		echo '</table>';
-		echo Ui::switch_row( 'chat_on', (bool) $s['chat_on'], __( 'Chatbot', 'docuknow-ai' ), __( 'Show the chatbot where you place the shortcode [docuknow_chat]. Visitor questions and matching doc excerpts are sent to your AI provider.', 'docuknow-ai' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo Ui::switch_row( 'hide_internal', (bool) $s['hide_internal'], __( 'Keep internal docs out of chatbot answers', 'docuknow-ai' ), __( 'Docs marked internal (Pro) are not used by the chatbot. Drafts, private and password docs are never used.', 'docuknow-ai' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( self::on_chatbot_screen() ) {
+			echo '<input type="hidden" name="keep_chat" value="1" /><p class="description"><a href="' . esc_url( admin_url( 'admin.php?page=docuknow-chatbot' ) ) . '">' . esc_html__( 'The chatbot switches are under Chatbot Settings.', 'docuknow-ai' ) . '</a></p>';
+		} else {
+			self::chat_rows( $s );
+		}
 		echo '<p><button type="submit" class="dk-btn dk-btn--primary">' . esc_html__( 'Save', 'docuknow-ai' ) . '</button> <button type="button" class="dk-btn" data-dkai-test>' . esc_html__( 'Test connection', 'docuknow-ai' ) . '</button> <span data-dkai-test-out role="status"></span></p></form></div>';
 
 		echo '<div class="dkx-card"><h2>' . esc_html__( 'Suggest categories for imported docs', 'docuknow-ai' ) . '</h2><p class="description">' . esc_html__( 'Looks at up to 10 docs that have no category and proposes one from your existing categories. Nothing changes until you press Accept. The text of each doc is sent to your AI provider.', 'docuknow-ai' ) . '</p>';

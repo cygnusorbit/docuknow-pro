@@ -38,6 +38,7 @@ final class IntegrationsScreen {
 			return;
 		}
 		wp_enqueue_style( 'docuknow-features', DOCUKNOW_URL . 'assets/css/features.css', array( 'docuknow-admin-ui' ), \DocuKnow\Core\Assets::ver( 'assets/css/features.css' ) );
+		wp_enqueue_script( 'docuknow-pro-integrations-tabs', plugins_url( 'assets/integrations.js', __DIR__ ), array(), DOCUKNOW_PRO_VERSION, true );
 	}
 
 	/**
@@ -80,11 +81,11 @@ final class IntegrationsScreen {
 		if ( ! $active ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Activate your DocuKnow Pro license to use these tools.', 'docuknow-pro' ) . '</p></div>';
 		}
-		echo '<nav class="dkp-jump" aria-label="' . esc_attr__( 'Integrations', 'docuknow-pro' ) . '" style="display:flex;flex-wrap:wrap;gap:8px;margin:0">';
+		echo '<div class="dkx-seg" role="tablist" aria-label="' . esc_attr__( 'Integrations', 'docuknow-pro' ) . '" data-dkp-tabs style="flex-wrap:wrap;margin:0" hidden>';
 		foreach ( array( 'api' => __( 'API Docs', 'docuknow-pro' ), 'git' => __( 'Git sync', 'docuknow-pro' ), 'helpdesk' => __( 'Help desk import', 'docuknow-pro' ), 'instant' => __( 'Instant Answer', 'docuknow-pro' ) ) as $id => $label ) {
-			echo '<a class="dk-btn dk-btn--outline" href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a>';
+			echo '<button type="button" role="tab" data-dkp-tab="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</button>';
 		}
-		echo '</nav>';
+		echo '</div>';
 		ApiDocs::render( $active );
 		GitSync::render( $active );
 		HelpDeskImport::render( $active );

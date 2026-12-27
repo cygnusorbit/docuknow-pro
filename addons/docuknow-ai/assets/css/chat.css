@@ -1,4 +1,4 @@
-.dkai-chat{max-width:640px;margin:1.5em 0;border:1px solid var(--dk-color-border,#d4d4d8);border-radius:var(--dk-radius-md,10px);background:var(--dk-color-card,#fff);color:var(--dk-color-foreground,inherit);overflow:hidden}
+.dkai-chat{box-sizing:border-box;max-width:var(--site_width,var(--wp--style--global--wide-size,1340px));margin:1.5em auto;border:1px solid var(--dk-color-border,#d4d4d8);border-radius:var(--dk-radius-md,10px);background:var(--dk-color-card,#fff);color:var(--dk-color-foreground,inherit);overflow:hidden}
 .dkai-chat__log{max-height:360px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .dkai-msg{margin:0;padding:8px 12px;border-radius:10px;max-width:90%;overflow-wrap:anywhere}
 .dkai-msg--me{align-self:flex-end;background:var(--dk-color-primary,#047857);color:var(--dk-color-primary-foreground,#fff)}

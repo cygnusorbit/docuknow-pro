@@ -37,7 +37,16 @@ final class Settings {
 	 *
 	 * @param array<string,mixed> $in Unslashed form data.
 	 */
+	public static function save_chat( array $in ): void {
+		$old = self::get();
+		self::save( array_merge( $in, array( 'related_on' => $old['related_on'], 'trans_on' => $old['trans_on'], 'keep_chat' => 0 ) ) );
+	}
+
 	public static function save( array $in ): void {
+		// keep_chat: the form did not show the chatbot settings, so send the stored ones back through.
+		if ( ! empty( $in['keep_chat'] ) ) {
+			$in = array_merge( $in, array_intersect_key( self::get(), array_flip( array( 'save_chats', 'retention', 'lead_on', 'support_url', 'notify' ) ) ) );
+		}
 		update_option(
 			self::OPTION,
 			array(

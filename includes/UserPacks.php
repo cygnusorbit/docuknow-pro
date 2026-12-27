@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class UserPacks {
 
+	public const SLUG = 'docuknow-packs';
+
 	public const MAX_ENTRIES = 24;
 	public const MAX_BYTES   = 2097152;
 	public const PREFIX      = 'my-';
@@ -25,10 +27,42 @@ final class UserPacks {
 		if ( ! is_admin() ) {
 			return;
 		}
+		add_action( 'admin_menu', array( self::class, 'menu' ), 43 );
+		add_filter( 'docuknow_settings_tabs', array( self::class, 'tab' ) );
+		add_filter( 'docuknow_settings_tab_slugs', array( self::class, 'tab_slug' ) );
 		add_action( 'admin_post_docuknow_pro_pack_save', array( self::class, 'save' ) );
 		add_action( 'admin_post_docuknow_pro_pack_export', array( self::class, 'export' ) );
 		add_action( 'admin_post_docuknow_pro_pack_import', array( self::class, 'import' ) );
 		add_action( 'admin_post_docuknow_pro_pack_delete', array( self::class, 'delete' ) );
+	}
+
+	/**
+	 * Menu entry.
+	 */
+	public static function menu(): void {
+		add_submenu_page( 'docuknow', __( 'My template packs', 'docuknow-pro' ), __( 'My template packs', 'docuknow-pro' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Settings tab, listed under Theme.
+	 *
+	 * @param array $tabs Tabs.
+	 */
+	public static function tab( $tabs ): array {
+		$tabs            = (array) $tabs;
+		$tabs['mypacks'] = array( __( 'My packs', 'docuknow-pro' ), admin_url( 'admin.php?page=' . self::SLUG ), false );
+		return $tabs;
+	}
+
+	/**
+	 * Keep the screen out of the sidebar.
+	 *
+	 * @param array $slugs Page slugs.
+	 */
+	public static function tab_slug( $slugs ): array {
+		$slugs   = (array) $slugs;
+		$slugs[] = self::SLUG;
+		return $slugs;
 	}
 
 	/**
@@ -112,7 +146,7 @@ final class UserPacks {
 	 * @param string $msg Message code.
 	 */
 	private static function back( string $msg ): void {
-		wp_safe_redirect( add_query_arg( array( 'page' => Tools::SLUG, 'dkp_pack' => $msg ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => self::SLUG, 'dkp_pack' => $msg ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -310,6 +344,30 @@ final class UserPacks {
 	 * Card for the Pro tools page.
 	 */
 	public static function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( class_exists( '\\DocuKnow\\Core\\Assets' ) ) {
+			\DocuKnow\Core\Assets::enqueue();
+		}
+		$ui = class_exists( '\\DocuKnow\\Core\\Admin\\Ui' );
+		if ( $ui ) {
+			\DocuKnow\Core\Admin\Ui::open( __( 'Settings', 'docuknow' ) );
+			echo '<div class="dkx-settings">' . \DocuKnow\Core\Admin\Ui::nav( 'mypacks' ) . '<div class="dkx-main dk-admin">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Ui::nav().
+			self::card();
+			echo '</div></div>';
+			\DocuKnow\Core\Admin\Ui::close();
+		} else {
+			echo '<div class="wrap dk-admin">';
+			self::card();
+			echo '</div>';
+		}
+	}
+
+	/**
+	 * Print the card.
+	 */
+	private static function card(): void {
 		$msgs = array(
 			'saved'    => array( 'success', __( 'Pack saved. Pick it under Settings, Frontend Design.', 'docuknow-pro' ) ),
 			'imported' => array( 'success', __( 'Pack imported. Pick it under Settings, Frontend Design.', 'docuknow-pro' ) ),

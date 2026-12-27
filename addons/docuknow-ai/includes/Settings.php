@@ -63,6 +63,14 @@ final class Settings {
 	 *
 	 * @param array<string,mixed> $in Unslashed form data.
 	 */
+	public static function save_chat( array $in ): void {
+		$s                  = get_option( self::OPTION, array() );
+		$s                  = is_array( $s ) ? $s : array();
+		$s['chat_on']       = empty( $in['chat_on'] ) ? 0 : 1;
+		$s['hide_internal'] = empty( $in['hide_internal'] ) ? 0 : 1;
+		update_option( self::OPTION, $s, false );
+	}
+
 	public static function save( array $in ): void {
 		$old      = get_option( self::OPTION, array() );
 		$old      = is_array( $old ) ? $old : array();
@@ -71,8 +79,9 @@ final class Settings {
 			'provider'      => in_array( $provider, array( 'mock', 'claude', 'openai' ), true ) ? $provider : 'mock',
 			'model'         => isset( $in['model'] ) ? sanitize_text_field( (string) $in['model'] ) : '',
 			'base_url'      => self::clean_url( $in['base_url'] ?? '' ),
-			'chat_on'       => empty( $in['chat_on'] ) ? 0 : 1,
-			'hide_internal' => empty( $in['hide_internal'] ) ? 0 : 1,
+			// keep_chat: the form did not show the chatbot switches, so leave them as they are.
+			'chat_on'       => ! empty( $in['keep_chat'] ) ? self::get()['chat_on'] : ( empty( $in['chat_on'] ) ? 0 : 1 ),
+			'hide_internal' => ! empty( $in['keep_chat'] ) ? self::get()['hide_internal'] : ( empty( $in['hide_internal'] ) ? 0 : 1 ),
 			'cap'           => isset( $in['cap'] ) ? max( 0, min( 100000, (int) $in['cap'] ) ) : 500,
 			'key'           => isset( $old['key'] ) ? (string) $old['key'] : '',
 		);
