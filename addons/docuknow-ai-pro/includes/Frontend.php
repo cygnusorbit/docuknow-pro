@@ -23,7 +23,7 @@ final class Frontend {
 	 * Style for the blocks, only on a single doc.
 	 */
 	public static function assets(): void {
-		if ( is_singular( 'dk_doc' ) ) {
+		if ( is_singular( 'docuknow_doc' ) ) {
 			wp_enqueue_style( 'docuknow-aipro', DOCUKNOW_AIPRO_URL . 'assets/css/frontend.css', array(), DOCUKNOW_AIPRO_VERSION );
 		}
 	}
@@ -34,7 +34,7 @@ final class Frontend {
 	 * @param string $content Content.
 	 */
 	public static function append( $content ) {
-		if ( ! is_string( $content ) || ! is_singular( 'dk_doc' ) || ! in_the_loop() || ! is_main_query() || ! Addon::licensed() ) {
+		if ( ! is_string( $content ) || ! is_singular( 'docuknow_doc' ) || ! in_the_loop() || ! is_main_query() || ! Addon::licensed() ) {
 			return $content;
 		}
 		$s   = Settings::get();
@@ -70,7 +70,7 @@ final class Frontend {
 		$root = $orig ? $orig : $id;
 		$list = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => 'publish',
 				'meta_key'       => Translate::OF, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small list.
 				'meta_value'     => (string) $root, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value

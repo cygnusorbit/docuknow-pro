@@ -84,7 +84,7 @@ final class LinkHealth {
 		$host = strtolower( (string) wp_parse_url( $home, PHP_URL_HOST ) );
 		$ids  = get_posts(
 			array(
-				'post_type'   => 'dk_doc',
+				'post_type'   => 'docuknow_doc',
 				'post_status' => 'publish',
 				'numberposts' => 300,
 				'fields'      => 'ids',

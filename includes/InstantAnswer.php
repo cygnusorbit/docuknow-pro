@@ -88,7 +88,7 @@ final class InstantAnswer {
 		if ( ! $s['on'] || is_admin() || ! License::is_active() || is_customize_preview() ) {
 			return false;
 		}
-		$on_docs = is_singular( 'dk_doc' ) || is_post_type_archive( 'dk_doc' ) || is_tax( array( 'dk_doc_cat', 'dk_kb' ) );
+		$on_docs = is_singular( 'docuknow_doc' ) || is_post_type_archive( 'docuknow_doc' ) || is_tax( array( 'docuknow_doc_cat', 'docuknow_kb' ) );
 		$show    = 'all' === $s['where'] || ( 'docs' === $s['where'] && $on_docs ) || ( 'other' === $s['where'] && ! $on_docs );
 		return (bool) apply_filters( 'docuknow_pro_instant_answer_show', $show );
 	}
@@ -112,7 +112,7 @@ final class InstantAnswer {
 			'dkpInstant',
 			array(
 				'search'  => esc_url_raw( rest_url( 'docuknow/v1/search' ) ),
-				'doc'     => esc_url_raw( rest_url( 'wp/v2/dk_doc/' ) ),
+				'doc'     => esc_url_raw( rest_url( 'wp/v2/docuknow_doc/' ) ),
 				'product' => $s['product'],
 				'i18n'    => array(
 					'searching' => __( 'Searching…', 'docuknow-pro' ),
@@ -166,7 +166,7 @@ final class InstantAnswer {
 		echo '</select></label></p><p><label>' . esc_html__( 'Position', 'docuknow-pro' ) . '<br /><select name="side"><option value="right"' . selected( $s['side'], 'right', false ) . '>' . esc_html__( 'Bottom right', 'docuknow-pro' ) . '</option><option value="left"' . selected( $s['side'], 'left', false ) . '>' . esc_html__( 'Bottom left', 'docuknow-pro' ) . '</option></select></label></p>';
 		echo '<p><label>' . esc_html__( 'Search one product only', 'docuknow-pro' ) . '<br /><select name="product"><option value="">' . esc_html__( 'All products', 'docuknow-pro' ) . '</option>';
 		foreach ( ImportHelper::products() as $id => $name ) {
-			$term = get_term( $id, 'dk_product' );
+			$term = get_term( $id, 'docuknow_product' );
 			if ( $term && ! is_wp_error( $term ) ) {
 				echo '<option value="' . esc_attr( $term->slug ) . '"' . selected( $s['product'], $term->slug, false ) . '>' . esc_html( $name ) . '</option>';
 			}

@@ -101,7 +101,7 @@ final class Chat {
 	 */
 	public static function find( string $q ): array {
 		$args = array(
-			'post_type'      => 'dk_doc',
+			'post_type'      => 'docuknow_doc',
 			'post_status'    => 'publish',
 			'has_password'   => false,
 			'no_found_rows'  => true,
@@ -110,11 +110,11 @@ final class Chat {
 			$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- small public query with a limit of 4.
 				'relation' => 'OR',
 				array(
-					'key'     => 'dk_internal',
+					'key'     => 'docuknow_internal',
 					'compare' => 'NOT EXISTS',
 				),
 				array(
-					'key'     => 'dk_internal',
+					'key'     => 'docuknow_internal',
 					'value'   => '1',
 					'compare' => '!=',
 				),

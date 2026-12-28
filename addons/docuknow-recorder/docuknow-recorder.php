@@ -2,11 +2,12 @@
 /**
  * Plugin Name:       DocuKnow Recorder
  * Description:       Record a how-to in your browser: every click becomes a step with a screenshot. Send it to DocuKnow as a draft doc. Includes the Chrome extension.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  docuknow
- * Author:            DocuKnow
+ * Author:            1HotDesigns
+ * Author URI:        https://1hotdesigns.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       docuknow-recorder
@@ -16,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DOCUKNOW_REC_VERSION', '0.1.2' );
+define( 'DOCUKNOW_REC_VERSION', '0.1.3' );
 define( 'DOCUKNOW_REC_FILE', __FILE__ );
 define( 'DOCUKNOW_REC_DIR', plugin_dir_path( __FILE__ ) );
 

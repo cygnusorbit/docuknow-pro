@@ -22,9 +22,9 @@ final class ImportHelper {
 	 */
 	public static function products(): array {
 		$out   = array();
-		$terms = taxonomy_exists( 'dk_product' ) ? get_terms(
+		$terms = taxonomy_exists( 'docuknow_product' ) ? get_terms(
 			array(
-				'taxonomy'   => 'dk_product',
+				'taxonomy'   => 'docuknow_product',
 				'hide_empty' => false,
 				'orderby'    => 'name',
 			)
@@ -57,7 +57,7 @@ final class ImportHelper {
 	 * @param int $product Product id.
 	 */
 	public static function product( int $product ): int {
-		if ( $product && term_exists( $product, 'dk_product' ) ) {
+		if ( $product && term_exists( $product, 'docuknow_product' ) ) {
 			return $product;
 		}
 		return class_exists( '\DocuKnow\Modules\Docs\Product' ) ? \DocuKnow\Modules\Docs\Product::current() : 0;
@@ -73,12 +73,12 @@ final class ImportHelper {
 	 */
 	public static function category( string $name, int $parent, int $product ): int {
 		$name = trim( wp_strip_all_tags( $name ) );
-		if ( '' === $name || ! taxonomy_exists( 'dk_doc_cat' ) ) {
+		if ( '' === $name || ! taxonomy_exists( 'docuknow_doc_cat' ) ) {
 			return 0;
 		}
 		$found = get_terms(
 			array(
-				'taxonomy'   => 'dk_doc_cat',
+				'taxonomy'   => 'docuknow_doc_cat',
 				'hide_empty' => false,
 				'name'       => $name,
 				'parent'     => $parent,
@@ -86,18 +86,18 @@ final class ImportHelper {
 			)
 		);
 		foreach ( is_array( $found ) ? $found : array() as $id ) {
-			$own = (int) get_term_meta( (int) $id, 'dk_product', true );
+			$own = (int) get_term_meta( (int) $id, 'docuknow_product', true );
 			if ( ! $product || ! $own || $own === $product ) {
 				return (int) $id;
 			}
 		}
 		$slug = sanitize_title( $name . ( $parent ? '-' . $parent : '' ) );
-		$made = wp_insert_term( $name, 'dk_doc_cat', array( 'parent' => $parent, 'slug' => term_exists( $slug, 'dk_doc_cat' ) ? $slug . '-' . wp_rand( 100, 999 ) : $slug ) );
+		$made = wp_insert_term( $name, 'docuknow_doc_cat', array( 'parent' => $parent, 'slug' => term_exists( $slug, 'docuknow_doc_cat' ) ? $slug . '-' . wp_rand( 100, 999 ) : $slug ) );
 		if ( is_wp_error( $made ) ) {
 			return 0;
 		}
 		if ( $product ) {
-			update_term_meta( (int) $made['term_id'], 'dk_product', $product );
+			update_term_meta( (int) $made['term_id'], 'docuknow_product', $product );
 		}
 		return (int) $made['term_id'];
 	}
@@ -110,7 +110,7 @@ final class ImportHelper {
 	public static function find( string $key ): int {
 		$ids = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
@@ -143,7 +143,7 @@ final class ImportHelper {
 			return array( 'id' => $id, 'state' => 'same' );
 		}
 		$post = array(
-			'post_type'    => 'dk_doc',
+			'post_type'    => 'docuknow_doc',
 			'post_title'   => $title,
 			'post_content' => $content,
 		);
@@ -168,17 +168,17 @@ final class ImportHelper {
 		$id = (int) $res;
 		update_post_meta( $id, self::KEY, $key );
 		update_post_meta( $id, self::HASH, $hash );
-		update_post_meta( $id, 'dk_imported_at', time() );
+		update_post_meta( $id, 'docuknow_imported_at', time() );
 		if ( ! empty( $data['source_url'] ) ) {
-			update_post_meta( $id, 'dk_source_url', esc_url_raw( (string) $data['source_url'] ) );
+			update_post_meta( $id, 'docuknow_source_url', esc_url_raw( (string) $data['source_url'] ) );
 		}
 		$product = (int) ( $data['product'] ?? 0 );
 		if ( $product ) {
-			wp_set_object_terms( $id, array( $product ), 'dk_product' );
+			wp_set_object_terms( $id, array( $product ), 'docuknow_product' );
 		}
 		$cats = array_values( array_filter( array_map( 'intval', (array) ( $data['cats'] ?? array() ) ) ) );
 		if ( $cats ) {
-			wp_set_object_terms( $id, $cats, 'dk_doc_cat' );
+			wp_set_object_terms( $id, $cats, 'docuknow_doc_cat' );
 		}
 		return array( 'id' => $id, 'state' => $state );
 	}

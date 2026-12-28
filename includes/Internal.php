@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Internal {
 
-	public const META   = 'dk_internal';
+	public const META   = 'docuknow_internal';
 	private const NONCE = 'docuknow_pro_internal';
 
 	/**
@@ -20,7 +20,7 @@ final class Internal {
 	 */
 	public static function init(): void {
 		register_post_meta(
-			'dk_doc',
+			'docuknow_doc',
 			self::META,
 			array(
 				'type'              => 'integer',
@@ -34,14 +34,14 @@ final class Internal {
 			)
 		);
 		add_filter( 'docuknow_doc_query_args', array( self::class, 'hide_args' ) );
-		add_filter( 'rest_dk_doc_query', array( self::class, 'hide_args' ) );
+		add_filter( 'rest_docuknow_doc_query', array( self::class, 'hide_args' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'sitemap_args' ), 10, 2 );
 		add_action( 'pre_get_posts', array( self::class, 'hide_main' ) );
 		add_action( 'template_redirect', array( self::class, 'gate' ) );
 		add_filter( 'rest_request_before_callbacks', array( self::class, 'gate_rest' ), 10, 3 );
 		if ( is_admin() ) {
-			add_action( 'add_meta_boxes_dk_doc', array( self::class, 'add_box' ) );
-			add_action( 'save_post_dk_doc', array( self::class, 'save' ) );
+			add_action( 'add_meta_boxes_docuknow_doc', array( self::class, 'add_box' ) );
+			add_action( 'save_post_docuknow_doc', array( self::class, 'save' ) );
 		}
 	}
 
@@ -82,7 +82,7 @@ final class Internal {
 	 * @param string $post_type Post type.
 	 */
 	public static function sitemap_args( $args, $post_type ): array {
-		return 'dk_doc' === $post_type ? self::hide_args( $args ) : (array) $args;
+		return 'docuknow_doc' === $post_type ? self::hide_args( $args ) : (array) $args;
 	}
 
 	/**
@@ -96,8 +96,8 @@ final class Internal {
 		}
 		$types   = (array) $query->get( 'post_type' );
 		$any     = in_array( 'any', $types, true ) || ( $query->is_search() && array() === array_filter( $types ) );
-		$has_doc = in_array( 'dk_doc', $types, true ) || $any;
-		if ( ! $has_doc && ! ( $query->is_main_query() && $query->is_tax( array( 'dk_kb', 'dk_doc_cat' ) ) ) ) {
+		$has_doc = in_array( 'docuknow_doc', $types, true ) || $any;
+		if ( ! $has_doc && ! ( $query->is_main_query() && $query->is_tax( array( 'docuknow_kb', 'docuknow_doc_cat' ) ) ) ) {
 			return;
 		}
 		$args = self::hide_args( array( 'meta_query' => (array) $query->get( 'meta_query' ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
@@ -117,7 +117,7 @@ final class Internal {
 	 * A direct visit to an internal doc asks visitors to log in.
 	 */
 	public static function gate(): void {
-		if ( is_user_logged_in() || ! is_singular( 'dk_doc' ) ) {
+		if ( is_user_logged_in() || ! is_singular( 'docuknow_doc' ) ) {
 			return;
 		}
 		$id = (int) get_queried_object_id();
@@ -140,7 +140,7 @@ final class Internal {
 		if ( is_user_logged_in() || ! $request instanceof \WP_REST_Request ) {
 			return $response;
 		}
-		if ( preg_match( '#^/wp/v2/dk_doc/(\d+)#', $request->get_route(), $m ) && self::is_internal( (int) $m[1] ) ) {
+		if ( preg_match( '#^/wp/v2/docuknow_doc/(\d+)#', $request->get_route(), $m ) && self::is_internal( (int) $m[1] ) ) {
 			return new \WP_Error( 'rest_forbidden', __( 'Log in to read this doc.', 'docuknow-pro' ), array( 'status' => 401 ) );
 		}
 		return $response;
@@ -153,7 +153,7 @@ final class Internal {
 		if ( ! License::is_active() ) {
 			return;
 		}
-		add_meta_box( 'docuknow_internal', __( 'Visibility', 'docuknow-pro' ), array( self::class, 'render_box' ), 'dk_doc', 'side', 'default' );
+		add_meta_box( 'docuknow_internal', __( 'Visibility', 'docuknow-pro' ), array( self::class, 'render_box' ), 'docuknow_doc', 'side', 'default' );
 	}
 
 	/**
@@ -163,7 +163,7 @@ final class Internal {
 	 */
 	public static function render_box( \WP_Post $post ): void {
 		wp_nonce_field( self::NONCE, self::NONCE . '_nonce' );
-		echo '<label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="dk_internal" value="1"' . checked( self::is_internal( $post->ID ), true, false ) . ' /> <span class="dk-switch-row__label">' . esc_html__( 'Internal: logged-in users only', 'docuknow-pro' ) . '</span></label>';
+		echo '<label class="dk dk-switch-row" data-dk-scheme="light"><input type="checkbox" class="dk-switch" role="switch" name="docuknow_internal" value="1"' . checked( self::is_internal( $post->ID ), true, false ) . ' /> <span class="dk-switch-row__label">' . esc_html__( 'Internal: logged-in users only', 'docuknow-pro' ) . '</span></label>';
 		if ( class_exists( '\DocuKnow\Core\Assets' ) ) {
 			\DocuKnow\Core\Assets::enqueue();
 		}
@@ -182,6 +182,6 @@ final class Internal {
 		if ( '' === $nonce || ! wp_verify_nonce( $nonce, self::NONCE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		update_post_meta( $post_id, self::META, isset( $_POST['dk_internal'] ) ? 1 : 0 );
+		update_post_meta( $post_id, self::META, isset( $_POST['docuknow_internal'] ) ? 1 : 0 );
 	}
 }

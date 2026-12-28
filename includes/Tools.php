@@ -149,7 +149,7 @@ final class Tools {
 			}
 			$post = wp_insert_post(
 				array(
-					'post_type'    => 'dk_doc',
+					'post_type'    => 'docuknow_doc',
 					'post_status'  => 'draft',
 					'post_title'   => sanitize_text_field( (string) $page['title'] ),
 					'post_content' => wp_kses_post( (string) $page['content'] ),
@@ -157,8 +157,8 @@ final class Tools {
 				true
 			);
 			if ( ! is_wp_error( $post ) && $post ) {
-				update_post_meta( (int) $post, 'dk_source_url', esc_url_raw( $url ) );
-				update_post_meta( (int) $post, 'dk_imported_at', time() );
+				update_post_meta( (int) $post, 'docuknow_source_url', esc_url_raw( $url ) );
+				update_post_meta( (int) $post, 'docuknow_imported_at', time() );
 				Images::localize( (int) $post );
 				if ( class_exists( '\\DocuKnow\\Modules\\Docs\\Product' ) && \DocuKnow\Modules\Docs\Product::current() ) {
 					wp_set_object_terms( (int) $post, array( \DocuKnow\Modules\Docs\Product::current() ), \DocuKnow\Modules\Docs\Product::TAX );
@@ -204,7 +204,7 @@ final class Tools {
 		}
 		$posts = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => array( 'publish', 'draft' ),
 				'posts_per_page' => 500,
 				'no_found_rows'  => true,
@@ -217,7 +217,7 @@ final class Tools {
 				$name = Markdown::file_name( ( $post->post_name ? $post->post_name : $post->post_title ) . '-' . $i );
 			}
 			$used[ $name ] = true;
-			$cats          = wp_get_object_terms( $post->ID, 'dk_doc_cat', array( 'fields' => 'names' ) );
+			$cats          = wp_get_object_terms( $post->ID, 'docuknow_doc_cat', array( 'fields' => 'names' ) );
 			$zip->addFromString(
 				$name,
 				Markdown::front_matter(

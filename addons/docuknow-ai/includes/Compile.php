@@ -45,7 +45,7 @@ final class Compile {
 	private static function categories(): array {
 		$cats = get_terms(
 			array(
-				'taxonomy'   => 'dk_doc_cat',
+				'taxonomy'   => 'docuknow_doc_cat',
 				'hide_empty' => false,
 				'fields'     => 'names',
 			)
@@ -64,7 +64,7 @@ final class Compile {
 		}
 		$ids  = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => array( 'publish', 'draft', 'pending' ),
 				'posts_per_page' => 10,
 				'fields'         => 'ids',
@@ -72,7 +72,7 @@ final class Compile {
 				'order'          => 'DESC',
 				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- small admin-only list.
 					array(
-						'taxonomy' => 'dk_doc_cat',
+						'taxonomy' => 'docuknow_doc_cat',
 						'operator' => 'NOT EXISTS',
 					),
 				),
@@ -101,7 +101,7 @@ final class Compile {
 		$id   = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$cats = self::categories();
 		$post = $id ? get_post( $id ) : null;
-		if ( ! $post || 'dk_doc' !== $post->post_type || ! $cats ) {
+		if ( ! $post || 'docuknow_doc' !== $post->post_type || ! $cats ) {
 			wp_send_json_error( array( 'message' => __( 'That doc could not be found.', 'docuknow-ai' ) ), 404 );
 		}
 		$system = 'You sort documentation pages. Pick the single best category for the page from the list. Answer only with JSON like {"category":"Name"} using a name exactly as written in the list, or {"category":""} when none fits.';
@@ -139,11 +139,11 @@ final class Compile {
 		self::guard();
 		$id   = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$name = isset( $_POST['category'] ) ? sanitize_text_field( wp_unslash( $_POST['category'] ) ) : '';
-		$term = get_term_by( 'name', $name, 'dk_doc_cat' );
-		if ( ! $id || ! current_user_can( 'edit_post', $id ) || ! $term || 'dk_doc' !== get_post_type( $id ) ) {
+		$term = get_term_by( 'name', $name, 'docuknow_doc_cat' );
+		if ( ! $id || ! current_user_can( 'edit_post', $id ) || ! $term || 'docuknow_doc' !== get_post_type( $id ) ) {
 			wp_send_json_error( array( 'message' => __( 'That could not be saved.', 'docuknow-ai' ) ), 400 );
 		}
-		wp_set_object_terms( $id, array( (int) $term->term_id ), 'dk_doc_cat', false );
+		wp_set_object_terms( $id, array( (int) $term->term_id ), 'docuknow_doc_cat', false );
 		wp_send_json_success();
 	}
 

@@ -67,7 +67,7 @@ final class Report {
 	public static function collect(): array {
 		$posts = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => 'publish',
 				'posts_per_page' => 200,
 				'no_found_rows'  => true,
@@ -79,8 +79,8 @@ final class Report {
 		$stale = array();
 		$today = wp_date( 'Y-m-d' );
 		foreach ( $posts as $post ) {
-			$y    = (int) get_post_meta( $post->ID, 'dk_helpful_yes', true );
-			$n    = (int) get_post_meta( $post->ID, 'dk_helpful_no', true );
+			$y    = (int) get_post_meta( $post->ID, 'docuknow_helpful_yes', true );
+			$n    = (int) get_post_meta( $post->ID, 'docuknow_helpful_no', true );
 			$yes += $y;
 			$no  += $n;
 			if ( $n > 0 ) {
@@ -90,7 +90,7 @@ final class Report {
 				);
 			}
 			if ( ! class_exists( '\DocuKnow\Modules\Docs\StaleRule' ) ) {
-				$review = (string) get_post_meta( $post->ID, 'dk_review_date', true );
+				$review = (string) get_post_meta( $post->ID, 'docuknow_review_date', true );
 				if ( '' !== $review && $review < $today ) {
 					$stale[] = wp_strip_all_tags( get_the_title( $post ) );
 				}

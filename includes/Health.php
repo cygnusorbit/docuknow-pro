@@ -154,7 +154,7 @@ final class Health {
 	public static function site(): array {
 		$posts  = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => 'publish',
 				'posts_per_page' => self::MAX_DOCS,
 				'no_found_rows'  => true,
@@ -180,15 +180,15 @@ final class Health {
 			$text   = trim( wp_strip_all_tags( (string) $post->post_content ) );
 			$words  = count( (array) preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) );
 			$words  = max( $words, (int) ( mb_strlen( $text, 'UTF-8' ) / 6 ) );
-			$review = (string) get_post_meta( $id, 'dk_review_date', true );
+			$review = (string) get_post_meta( $id, 'docuknow_review_date', true );
 			$result = self::score_doc(
 				array(
 					'words'     => $words,
 					'age_days'  => (int) floor( ( time() - (int) get_post_modified_time( 'U', true, $post ) ) / DAY_IN_SECONDS ),
 					'overdue'   => '' !== $review && $review < $today,
-					'yes'       => (int) get_post_meta( $id, 'dk_helpful_yes', true ),
-					'no'        => (int) get_post_meta( $id, 'dk_helpful_no', true ),
-					'has_cat'   => has_term( '', 'dk_doc_cat', $post ),
+					'yes'       => (int) get_post_meta( $id, 'docuknow_helpful_yes', true ),
+					'no'        => (int) get_post_meta( $id, 'docuknow_helpful_no', true ),
+					'has_cat'   => has_term( '', 'docuknow_doc_cat', $post ),
 					'duplicate' => isset( $dupes[ $id ] ),
 				)
 			);

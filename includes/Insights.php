@@ -82,7 +82,7 @@ final class Insights {
 		}
 		if ( $none && $none[0]['n'] >= 2 ) {
 			/* translators: 1: search text, 2: number of searches. */
-			return array( 'text' => sprintf( __( 'People searched for "%1$s" %2$d times and found nothing.', 'docuknow-pro' ), $none[0]['ref'], $none[0]['n'] ), 'url' => admin_url( 'post-new.php?post_type=dk_doc&post_title=' . rawurlencode( $none[0]['ref'] ) ), 'label' => __( 'Write that doc', 'docuknow-pro' ) );
+			return array( 'text' => sprintf( __( 'People searched for "%1$s" %2$d times and found nothing.', 'docuknow-pro' ), $none[0]['ref'], $none[0]['n'] ), 'url' => admin_url( 'post-new.php?post_type=docuknow_doc&post_title=' . rawurlencode( $none[0]['ref'] ) ), 'label' => __( 'Write that doc', 'docuknow-pro' ) );
 		}
 		if ( $down && $down[0]['n'] >= 2 ) {
 			$post = get_post( $down[0]['doc_id'] );

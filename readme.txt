@@ -1,11 +1,11 @@
 === DocuKnow Pro ===
-Contributors: docuknow
+Contributors: 1hotdesigns
 Tags: documentation, knowledge base, changelog, pricing table, docs
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
 Requires Plugins: docuknow
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,13 @@ A license key is needed to receive Pro updates and support.
 4. Open the DocuKnow license screen and enter your license key.
 
 == Changelog ==
+
+= 1.0.10 =
+* Needs DocuKnow 1.0.21.
+* New: Allow write access (Pro) in the MCP screen. AI tools can create draft docs and update docs. Off by default.
+* Changed: internal names now start with "docuknow_" instead of "dk_". Stored data is moved by DocuKnow 1.0.21.
+* Changed: Internal docs are also hidden from logged-out search.
+* DocuKnow AI 0.2.5, AI Pro 0.1.4, AI Layouts 0.1.3 and Recorder 0.1.3: updated for the new names.
 
 = 1.0.9 =
 * Needs DocuKnow 1.0.20.

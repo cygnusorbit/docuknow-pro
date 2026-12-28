@@ -106,7 +106,7 @@ final class Intel {
 		}
 		$id = wp_insert_post(
 			array(
-				'post_type'    => 'dk_doc',
+				'post_type'    => 'docuknow_doc',
 				'post_status'  => 'draft',
 				'post_title'   => $title,
 				'post_content' => $html,

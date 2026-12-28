@@ -77,11 +77,11 @@ final class Images {
 		$sum = array( 'docs' => 0, 'done' => 0, 'failed' => 0 );
 		$ids = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => 'any',
 				'posts_per_page' => 100,
 				'fields'         => 'ids',
-				'meta_key'       => 'dk_source_url', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small admin action.
+				'meta_key'       => 'docuknow_source_url', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small admin action.
 			)
 		);
 		foreach ( $ids as $id ) {

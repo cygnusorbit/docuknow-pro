@@ -40,7 +40,7 @@ final class ApiDocs {
 	 * Endpoint styles on single docs made from a spec.
 	 */
 	public static function styles(): void {
-		if ( ! is_singular( 'dk_doc' ) || 0 !== strpos( (string) get_post_meta( (int) get_queried_object_id(), ImportHelper::KEY, true ), 'api:' ) ) {
+		if ( ! is_singular( 'docuknow_doc' ) || 0 !== strpos( (string) get_post_meta( (int) get_queried_object_id(), ImportHelper::KEY, true ), 'api:' ) ) {
 			return;
 		}
 		$css = '.dkp-api__line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}'

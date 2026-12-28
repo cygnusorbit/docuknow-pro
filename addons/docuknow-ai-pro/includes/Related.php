@@ -47,7 +47,7 @@ final class Related {
 	public static function args( array $extra = array() ): array {
 		return array_merge(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => 'publish',
 				'has_password'   => false,
 				'posts_per_page' => 40,
@@ -57,11 +57,11 @@ final class Related {
 				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- small admin job.
 					'relation' => 'OR',
 					array(
-						'key'     => 'dk_internal',
+						'key'     => 'docuknow_internal',
 						'compare' => 'NOT EXISTS',
 					),
 					array(
-						'key'     => 'dk_internal',
+						'key'     => 'docuknow_internal',
 						'value'   => '1',
 						'compare' => '!=',
 					),
@@ -115,10 +115,10 @@ final class Related {
 	 */
 	public static function build( int $id ) {
 		$post = $id ? get_post( $id ) : null;
-		if ( ! $post || 'dk_doc' !== $post->post_type ) {
+		if ( ! $post || 'docuknow_doc' !== $post->post_type ) {
 			return new \WP_Error( 'docuknow_aipro_doc', __( 'That doc could not be found.', 'docuknow-ai-pro' ) );
 		}
-		$cats  = wp_get_object_terms( $id, 'dk_doc_cat', array( 'fields' => 'ids' ) );
+		$cats  = wp_get_object_terms( $id, 'docuknow_doc_cat', array( 'fields' => 'ids' ) );
 		$list  = array();
 		if ( is_array( $cats ) && $cats ) {
 			$list = get_posts(
@@ -127,7 +127,7 @@ final class Related {
 						'post__not_in' => array( $id ),
 						'tax_query'    => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- small admin job.
 							array(
-								'taxonomy' => 'dk_doc_cat',
+								'taxonomy' => 'docuknow_doc_cat',
 								'terms'    => $cats,
 							),
 						),

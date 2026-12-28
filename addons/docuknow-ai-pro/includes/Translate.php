@@ -44,7 +44,7 @@ final class Translate {
 	 */
 	public static function box(): void {
 		if ( Settings::get()['trans_on'] ) {
-			add_meta_box( 'docuknow-aipro-translate', __( 'AI translation', 'docuknow-ai-pro' ), array( self::class, 'render' ), 'dk_doc', 'side', 'default' );
+			add_meta_box( 'docuknow-aipro-translate', __( 'AI translation', 'docuknow-ai-pro' ), array( self::class, 'render' ), 'docuknow_doc', 'side', 'default' );
 		}
 	}
 
@@ -61,7 +61,7 @@ final class Translate {
 		echo '</select></p><p><button type="button" class="button" data-dkaip-go>' . esc_html__( 'Translate to a new draft', 'docuknow-ai-pro' ) . '</button></p><p class="description" data-dkaip-status role="status"></p>';
 		$done = get_posts(
 			array(
-				'post_type'      => 'dk_doc',
+				'post_type'      => 'docuknow_doc',
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
 				'meta_key'       => self::OF, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small list.
 				'meta_value'     => (string) $post->ID, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
@@ -85,7 +85,7 @@ final class Translate {
 	 */
 	public static function assets( $hook ): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'dk_doc' !== $screen->post_type || ! Settings::get()['trans_on'] ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'docuknow_doc' !== $screen->post_type || ! Settings::get()['trans_on'] ) {
 			return;
 		}
 		wp_enqueue_script( 'docuknow-aipro-translate', DOCUKNOW_AIPRO_URL . 'assets/js/translate.js', array(), DOCUKNOW_AIPRO_VERSION, true );
@@ -144,7 +144,7 @@ final class Translate {
 		$id   = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$lang = isset( $_POST['lang'] ) ? sanitize_text_field( wp_unslash( $_POST['lang'] ) ) : '';
 		$post = $id ? get_post( $id ) : null;
-		if ( ! $post || 'dk_doc' !== $post->post_type || ! current_user_can( 'edit_post', $id ) || ! current_user_can( 'publish_posts' ) || ! Addon::licensed() ) {
+		if ( ! $post || 'docuknow_doc' !== $post->post_type || ! current_user_can( 'edit_post', $id ) || ! current_user_can( 'publish_posts' ) || ! Addon::licensed() ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'docuknow-ai-pro' ) ), 403 );
 		}
 		if ( ! in_array( $lang, self::languages(), true ) ) {
@@ -160,7 +160,7 @@ final class Translate {
 		}
 		$new = wp_insert_post(
 			array(
-				'post_type'    => 'dk_doc',
+				'post_type'    => 'docuknow_doc',
 				'post_status'  => 'draft',
 				'post_title'   => mb_substr( sanitize_text_field( (string) preg_replace( '/^\(Test translation\)\s*/', '', (string) $title ) ), 0, 200 ),
 				'post_content' => wp_kses_post( $body ),
@@ -171,7 +171,7 @@ final class Translate {
 		if ( is_wp_error( $new ) ) {
 			wp_send_json_error( array( 'message' => $new->get_error_message() ), 500 );
 		}
-		foreach ( get_object_taxonomies( 'dk_doc' ) as $tax ) {
+		foreach ( get_object_taxonomies( 'docuknow_doc' ) as $tax ) {
 			$terms = wp_get_object_terms( $id, $tax, array( 'fields' => 'ids' ) );
 			if ( is_array( $terms ) && $terms ) {
 				wp_set_object_terms( $new, array_map( 'intval', $terms ), $tax );

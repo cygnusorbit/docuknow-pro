@@ -129,7 +129,7 @@ final class Api {
 		}
 		$id = wp_insert_post(
 			array(
-				'post_type'   => 'dk_doc',
+				'post_type'   => 'docuknow_doc',
 				'post_status' => 'draft',
 				'post_title'  => $title,
 				'post_author' => get_current_user_id(),

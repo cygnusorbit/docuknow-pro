@@ -64,6 +64,7 @@ final class Pro {
 		LinkHealth::init();
 		Insights::init();
 		Tools::init();
+		McpWrite::init();
 		LicenseScreen::init();
 		AddonsScreen::init();
 		ImportExportScreens::init();

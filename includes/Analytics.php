@@ -131,7 +131,7 @@ final class Analytics {
 	 * Count one view of a doc page. Skips editors, previews, robots and anything that is not a plain page request.
 	 */
 	public static function record_view(): void {
-		if ( ! self::enabled() || is_admin() || ! is_singular( 'dk_doc' ) || is_preview() || current_user_can( 'edit_posts' ) ) {
+		if ( ! self::enabled() || is_admin() || ! is_singular( 'docuknow_doc' ) || is_preview() || current_user_can( 'edit_posts' ) ) {
 			return;
 		}
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';

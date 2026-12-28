@@ -30,7 +30,7 @@ final class Writer {
 	 * Meta box on docs.
 	 */
 	public static function box(): void {
-		add_meta_box( 'docuknow-ai-writer', __( 'DocuKnow AI writer', 'docuknow-ai' ), array( self::class, 'render' ), 'dk_doc', 'side', 'default' );
+		add_meta_box( 'docuknow-ai-writer', __( 'DocuKnow AI writer', 'docuknow-ai' ), array( self::class, 'render' ), 'docuknow_doc', 'side', 'default' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ final class Writer {
 	 */
 	public static function assets( $hook ): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'dk_doc' !== $screen->post_type ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || 'docuknow_doc' !== $screen->post_type ) {
 			return;
 		}
 		wp_enqueue_script( 'docuknow-ai-writer', DOCUKNOW_AI_URL . 'assets/js/writer.js', array(), DOCUKNOW_AI_VERSION, true );
